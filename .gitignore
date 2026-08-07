@@ -31,6 +31,7 @@ models/
 **/trivy-cache/**
 **/results/**
 **/evidence/raw/**
+**/.build-work/**
 
 # Development state
 __pycache__/

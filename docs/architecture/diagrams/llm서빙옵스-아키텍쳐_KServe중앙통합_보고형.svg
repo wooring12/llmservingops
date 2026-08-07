@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <style>
+      .t{font-family:'NanumSquare','Noto Sans CJK KR',sans-serif;fill:#101a36}
+      .w{fill:#fff}.pt{fill:#5e27a6}.rt{fill:#d92723}.bt{fill:#155bc7}.muted{fill:#586276}
+      .b{font-weight:700}.c{text-anchor:middle}.s{font-size:18px}.m{font-size:21px}.l{font-size:27px}.xl{font-size:45px}
+      .blue{fill:#f7fbff;stroke:#1858c8;stroke-width:2}.green{fill:#f5fbf5;stroke:#2e7d32;stroke-width:2}
+      .purple{fill:#fbf8ff;stroke:#6b2bc0;stroke-width:2}.gray{fill:#fafafa;stroke:#7b8494;stroke-width:1.8}
+      .fact{fill:#fff;stroke:#2f65c8;stroke-width:1.7}.route{fill:#fff;stroke:#8a4bd2;stroke-width:1.8}
+      .http{fill:none;stroke:#155bc7;stroke-width:4;marker-end:url(#ab)}
+      .resp{fill:none;stroke:#155bc7;stroke-width:3;stroke-dasharray:10 8;marker-end:url(#ab)}
+      .manage{fill:none;stroke:#6b2bc0;stroke-width:2.5;stroke-dasharray:8 7;marker-end:url(#ap)}
+      .fallback{fill:none;stroke:#e53935;stroke-width:4;stroke-dasharray:11 8;marker-end:url(#ar)}
+    </style>
+    <marker id="ab" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#155bc7"/></marker>
+    <marker id="ap" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#6b2bc0"/></marker>
+    <marker id="ar" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#e53935"/></marker>
+    <linearGradient id="head" x1="0" x2="1"><stop stop-color="#0b367b"/><stop offset="1" stop-color="#165bb7"/></linearGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="#fff"/>
+  <text x="960" y="58" class="t b c xl">KServe 기반 모델 서빙 및 Fallback 구성안</text>
+  <text x="960" y="94" class="t c m muted">HelpNow·Smoke Test 요청부터 모델 선언·라우팅·서빙까지 하나의 KServe 영역으로 통합</text>
+
+  <line x1="340" y1="125" x2="400" y2="125" class="http"/><text x="415" y="132" class="t s">HTTP 요청</text>
+  <line x1="560" y1="125" x2="620" y2="125" class="resp"/><text x="635" y="132" class="t s">응답/SSE</text>
+  <line x1="775" y1="125" x2="835" y2="125" class="manage"/><text x="850" y="132" class="t s">선언 감시·생성·복구</text>
+  <line x1="1085" y1="125" x2="1145" y2="125" class="fallback"/><text x="1160" y="132" class="t s">Fallback</text>
+
+  <rect x="25" y="165" width="320" height="640" rx="16" class="blue"/>
+  <rect x="25" y="165" width="320" height="48" rx="14" fill="url(#head)"/>
+  <text x="185" y="198" class="t b c l w">요청자</text>
+
+  <rect x="45" y="235" width="280" height="245" rx="14" class="blue"/>
+  <text x="185" y="272" class="t b c m">HelpNow Agent Platform</text>
+  <text x="65" y="310" class="t s"><tspan x="65">• Endpoint: 외부 공개</tspan><tspan x="82" dy="28">Routing Service URL</tspan><tspan x="65" dy="35">• Model ID: vLLM</tspan><tspan x="82" dy="28">served-model-name과 일치 필요</tspan><tspan x="65" dy="35">• 확인 필요: Model ID가</tspan><tspan x="82" dy="28">JSON Body의 model로 전달되는지</tspan></text>
+
+  <rect x="45" y="510" width="280" height="220" rx="14" class="blue"/>
+  <text x="185" y="548" class="t b c l">Smoke Test App</text>
+  <text x="65" y="590" class="t s"><tspan x="65">• 모델 Service 또는</tspan><tspan x="82" dy="28">Routing URL 입력</tspan><tspan x="65" dy="38">• TARGET_BASE_URL</tspan><tspan x="65" dy="30">• MODEL</tspan><tspan x="65" dy="38">• 직접 호출 시 중앙 Fallback 우회</tspan></text>
+
+  <rect x="370" y="395" width="140" height="180" rx="14" class="blue"/>
+  <text x="440" y="440" class="t b c m"><tspan x="440">L4 / Envoy /</tspan><tspan x="440" dy="32">KServe</tspan><tspan x="440" dy="32">Gateway</tspan></text>
+  <path d="M325 355H350V445H370" class="http"/>
+  <path d="M325 620H350V525H370" class="http"/>
+
+  <rect x="535" y="155" width="890" height="650" rx="18" class="purple"/>
+  <rect x="535" y="155" width="890" height="55" rx="16" fill="#6b2bc0"/>
+  <text x="980" y="192" class="t b c l w">KServe 통합 관리·라우팅 영역</text>
+
+  <text x="980" y="235" class="t b c m pt">관리 기능 · HTTP 추론 경로 아님</text>
+  <rect x="565" y="255" width="240" height="68" rx="10" class="gray"/>
+  <rect x="850" y="255" width="240" height="68" rx="10" class="gray"/>
+  <rect x="1135" y="255" width="240" height="68" rx="10" class="gray"/>
+  <text x="685" y="284" class="t b c s"><tspan x="685">InferenceService</tspan><tspan x="685" dy="25">gpt-oss-120b</tspan></text>
+  <text x="970" y="284" class="t b c s"><tspan x="970">InferenceService</tspan><tspan x="970" dy="25">gpt-oss-20b</tspan></text>
+  <text x="1255" y="284" class="t b c s"><tspan x="1255">InferenceService</tspan><tspan x="1255" dy="25">kf-deberta</tspan></text>
+  <rect x="750" y="345" width="460" height="85" rx="13" class="green"/>
+  <text x="980" y="380" class="t b c l">KServe Controller Pod</text>
+  <text x="980" y="412" class="t c s">선언 감시 · 생성 · 상태 유지 · 장애 복구</text>
+  <path d="M685 323V338H830V345" class="manage"/>
+  <path d="M970 323V345" class="manage"/>
+  <path d="M1255 323V338H1130V345" class="manage"/>
+
+  <rect x="560" y="460" width="840" height="305" rx="14" class="route"/>
+  <text x="980" y="492" class="t b c m pt">KServe InferenceGraph · Routing / Fallback 정책</text>
+  <text x="980" y="519" class="t c s muted">정책 동작은 PoC 검증 대상</text>
+  <path d="M510 485H560" class="http"/>
+
+  <rect x="590" y="545" width="235" height="58" rx="8" fill="#1759c8"/>
+  <text x="708" y="582" class="t b c m w">PRIMARY · 120B</text>
+  <rect x="890" y="545" width="450" height="58" rx="8" class="blue"/>
+  <text x="1115" y="582" class="t b c s">Service/gpt-oss-120b-predictor</text>
+  <path d="M825 574H890" class="http"/>
+
+  <rect x="590" y="630" width="235" height="58" rx="8" fill="#fff6f6" stroke="#e53935" stroke-width="2"/>
+  <text x="708" y="655" class="t b c m rt">FALLBACK · 20B</text>
+  <text x="708" y="680" class="t b c s rt">120B 실패·타임아웃·오류 시</text>
+  <rect x="890" y="630" width="450" height="58" rx="8" class="blue"/>
+  <text x="1115" y="667" class="t b c s">Service/gpt-oss-20b-predictor</text>
+  <path d="M825 659H890" class="fallback"/>
+
+  <rect x="590" y="715" width="235" height="58" rx="8" fill="#1759c8"/>
+  <text x="708" y="752" class="t b c s w">EMBEDDING · KF-DeBERTa</text>
+  <rect x="890" y="715" width="450" height="58" rx="8" class="blue"/>
+  <text x="1115" y="752" class="t b c s">Service/kf-deberta-predictor</text>
+  <path d="M825 744H890" class="http"/>
+
+  <path d="M980 430V445H1115V545" class="manage"/>
+  <path d="M980 430H860V615H1115V630" class="manage"/>
+  <path d="M980 430H1370V700H1115V715" class="manage"/>
+
+  <rect x="1465" y="165" width="430" height="640" rx="16" class="green"/>
+  <rect x="1465" y="165" width="430" height="48" rx="14" fill="#19743a"/>
+  <text x="1680" y="198" class="t b c l w">모델 서빙 Pod</text>
+
+  <rect x="1500" y="545" width="360" height="58" rx="10" class="green"/>
+  <text x="1680" y="569" class="t b c m"><tspan x="1680">120B vLLM Serving Pod</tspan><tspan x="1680" dy="25" class="s">OpenAI 호환 API · GPU 추론</tspan></text>
+  <rect x="1500" y="630" width="360" height="58" rx="10" class="green"/>
+  <text x="1680" y="654" class="t b c m"><tspan x="1680">20B vLLM Serving Pod</tspan><tspan x="1680" dy="25" class="s">OpenAI 호환 API · GPU 추론</tspan></text>
+  <rect x="1500" y="715" width="360" height="58" rx="10" class="green"/>
+  <text x="1680" y="739" class="t b c m"><tspan x="1680">KF-DeBERTa Serving Pod</tspan><tspan x="1680" dy="25" class="s">Embedding API · GPU 추론</tspan></text>
+  <path d="M1340 574H1500" class="http"/>
+  <path d="M1340 659H1500" class="http"/>
+  <path d="M1340 744H1500" class="http"/>
+
+  <path d="M1500 790H440V590" class="resp"/>
+  <text x="1000" y="790" class="t b c s bt">응답/SSE는 연결된 경로의 역방향으로 반환</text>
+
+  <rect x="25" y="835" width="445" height="100" rx="13" class="fact"/>
+  <rect x="485" y="835" width="445" height="100" rx="13" class="fact"/>
+  <rect x="945" y="835" width="445" height="100" rx="13" class="fact"/>
+  <rect x="1405" y="835" width="490" height="100" rx="13" class="fact"/>
+  <text x="247" y="870" class="t b c m"><tspan x="247">KServe Controller</tspan><tspan x="247" dy="31" class="s">선언 기반 Service·Pod 생성/복구</tspan></text>
+  <text x="707" y="870" class="t b c m"><tspan x="707">InferenceGraph / Gateway</tspan><tspan x="707" dy="31" class="s">요청 라우팅 및 Fallback 정책</tspan></text>
+  <text x="1167" y="870" class="t b c m"><tspan x="1167">Predictor Service 직접 호출</tspan><tspan x="1167" dy="31" class="s">중앙 Fallback 경로 우회</tspan></text>
+  <text x="1650" y="870" class="t b c m"><tspan x="1650">HelpNow Model ID</tspan><tspan x="1650" dy="31" class="s">JSON Body 전달 여부 연동 검증 필요</tspan></text>
+
+  <rect x="25" y="965" width="1870" height="75" rx="14" fill="url(#head)"/>
+  <text x="960" y="1013" class="t b c l w">LiteLLM 제외 · KServe 중앙 통합 · 모델별 Service·Pod · Routing/Fallback 정책 분리</text>
+</svg>
