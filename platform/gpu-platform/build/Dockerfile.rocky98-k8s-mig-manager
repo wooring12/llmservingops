@@ -1,0 +1,34 @@
+FROM rockylinux/rockylinux:9.8
+
+ARG SOURCE_IMAGE=nvcr.io/nvidia/cloud-native/k8s-mig-manager:v0.14.2
+ARG COMPONENT_VERSION=v0.14.2
+
+LABEL name="NVIDIA MIG Manager - Rocky Linux 9.8 repackaged"
+LABEL vendor="NVIDIA / locally repackaged"
+LABEL summary="NVIDIA MIG Manager repackaged on Rocky Linux 9.8 base"
+LABEL version="${COMPONENT_VERSION}-rocky9.8"
+LABEL source.image="${SOURCE_IMAGE}"
+LABEL org.opencontainers.image.base.name="rockylinux/rockylinux:9.8"
+
+RUN dnf -y update \
+    && dnf -y install ca-certificates openssl openssl-libs bash coreutils findutils grep sed procps-ng util-linux shadow-utils \
+    && dnf clean all \
+    && ln -sf /etc/pki/tls/certs/ca-bundle.crt /etc/ssl/certs/ca-certificates.crt
+
+COPY rootfs/usr/bin/nvidia-mig-manager /usr/bin/nvidia-mig-manager
+COPY rootfs/usr/bin/nvidia-mig-parted /usr/bin/nvidia-mig-parted
+COPY rootfs/usr/bin/nvidia-ctk /usr/bin/nvidia-ctk
+COPY rootfs/busybox /busybox
+
+RUN chmod 0755 /usr/bin/nvidia-mig-manager /usr/bin/nvidia-mig-parted /usr/bin/nvidia-ctk /busybox/busybox
+
+ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/busybox
+ENV SSL_CERT_FILE=/etc/pki/tls/certs/ca-bundle.crt
+ENV NVIDIA_DISABLE_REQUIRE=true
+ENV NVIDIA_VISIBLE_DEVICES=all
+ENV NVIDIA_MIG_CONFIG_DEVICES=all
+ENV NVIDIA_DRIVER_CAPABILITIES=utility
+
+WORKDIR /app
+USER 0:0
+ENTRYPOINT ["nvidia-mig-manager"]

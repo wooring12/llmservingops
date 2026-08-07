@@ -1,0 +1,31 @@
+FROM rockylinux/rockylinux:9.8
+
+ARG SOURCE_IMAGE=registry.k8s.io/nfd/node-feature-discovery:v0.18.3
+ARG COMPONENT_VERSION=v0.18.3
+
+LABEL name="Node Feature Discovery - Rocky Linux 9.8 repackaged"
+LABEL vendor="Kubernetes SIG Node / locally repackaged"
+LABEL summary="Node Feature Discovery repackaged on Rocky Linux 9.8 base"
+LABEL version="${COMPONENT_VERSION}-rocky9.8"
+LABEL source.image="${SOURCE_IMAGE}"
+LABEL org.opencontainers.image.base.name="rockylinux/rockylinux:9.8"
+
+RUN dnf -y update \
+    && dnf -y install ca-certificates bash coreutils findutils grep sed shadow-utils \
+    && dnf clean all
+
+COPY rootfs/usr/bin/kubectl-nfd /usr/bin/kubectl-nfd
+COPY rootfs/usr/bin/nfd /usr/bin/nfd
+COPY rootfs/usr/bin/nfd-gc /usr/bin/nfd-gc
+COPY rootfs/usr/bin/nfd-master /usr/bin/nfd-master
+COPY rootfs/usr/bin/nfd-topology-updater /usr/bin/nfd-topology-updater
+COPY rootfs/usr/bin/nfd-worker /usr/bin/nfd-worker
+COPY rootfs/etc/kubernetes/node-feature-discovery /etc/kubernetes/node-feature-discovery
+
+RUN chmod 0755 /usr/bin/kubectl-nfd /usr/bin/nfd /usr/bin/nfd-gc /usr/bin/nfd-master /usr/bin/nfd-topology-updater /usr/bin/nfd-worker
+
+ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ENV GRPC_GO_LOG_SEVERITY_LEVEL=INFO
+
+WORKDIR /
+USER 65534:65534

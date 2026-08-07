@@ -1,0 +1,121 @@
+# vLLM 서빙 필수 GPU Operator 부속 이미지까지 Rocky 9.8 재패키징 이미지로 맞추는 템플릿.
+# 실제 폐쇄망 Harbor 주소에 맞게 127.0.0.1:18091/slm 부분을 변경함.
+
+platform:
+  openshift: false
+
+psa:
+  enabled: false
+
+nfd:
+  enabled: true
+  nodefeaturerules: false
+
+cdi:
+  enabled: true
+  nriPluginEnabled: false
+
+sandboxWorkloads:
+  enabled: false
+
+driver:
+  enabled: false
+
+toolkit:
+  enabled: true
+  repository: 127.0.0.1:18091/slm
+  image: rocky98-container-toolkit
+  version: v1.19.1-repack
+  imagePullPolicy: IfNotPresent
+  imagePullSecrets:
+    - harbor-local
+
+devicePlugin:
+  enabled: true
+  repository: 127.0.0.1:18091/slm
+  image: rocky98-k8s-device-plugin
+  version: v0.19.3-repack
+  imagePullPolicy: IfNotPresent
+  imagePullSecrets:
+    - harbor-local
+
+gfd:
+  enabled: true
+  repository: 127.0.0.1:18091/slm
+  image: rocky98-k8s-device-plugin
+  version: v0.19.3-repack
+  imagePullPolicy: IfNotPresent
+  imagePullSecrets:
+    - harbor-local
+
+mig:
+  strategy: single
+
+migManager:
+  enabled: true
+  repository: 127.0.0.1:18091/slm
+  image: rocky98-k8s-mig-manager
+  version: v0.14.2-repack
+  imagePullPolicy: IfNotPresent
+  imagePullSecrets:
+    - harbor-local
+  config:
+    default: all-disabled
+
+dcgmExporter:
+  enabled: false
+
+dcgm:
+  enabled: false
+
+nodeStatusExporter:
+  enabled: false
+
+gds:
+  enabled: false
+
+gdrcopy:
+  enabled: false
+
+vgpuManager:
+  enabled: false
+
+vgpuDeviceManager:
+  enabled: false
+
+vfioManager:
+  enabled: false
+
+sandboxDevicePlugin:
+  enabled: false
+
+kataSandboxDevicePlugin:
+  enabled: false
+
+ccManager:
+  enabled: false
+
+operator:
+  repository: 127.0.0.1:18091/slm
+  image: rocky98-gpu-operator
+  version: v26.3.3-repack
+  imagePullPolicy: IfNotPresent
+  imagePullSecrets:
+    - harbor-local
+  runtimeClass: nvidia
+
+validator:
+  repository: 127.0.0.1:18091/slm
+  image: rocky98-gpu-operator
+  version: v26.3.3-repack
+  imagePullPolicy: IfNotPresent
+  imagePullSecrets:
+    - harbor-local
+
+node-feature-discovery:
+  image:
+    repository: 127.0.0.1:18091/slm/rocky98-node-feature-discovery
+    tag: v0.18.3-repack
+    pullPolicy: IfNotPresent
+  imagePullSecrets:
+    - name: harbor-local

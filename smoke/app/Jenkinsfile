@@ -1,0 +1,202 @@
+// Jenkins Declarative Pipeline 문법으로 CI/CD 작업 순서를 정의함.
+// 전체 흐름: GitLab checkout -> 이미지 build/test -> Harbor push -> GitOps 저장소 갱신.
+pipeline {
+  // 현재 Jenkins가 사용할 수 있는 실행 Agent에서 Pipeline을 수행함.
+  // 이 실험에서는 Docker CLI와 Docker socket을 사용할 수 있는 Jenkins 컨테이너가 Agent임.
+  agent any
+
+  options {
+    // 같은 Job이 동시에 실행되어 동일 태그나 GitOps YAML을 서로 덮어쓰는 상황을 방지함.
+    disableConcurrentBuilds()
+  }
+
+  stages {
+    stage('Checkout') {
+      steps {
+        // Jenkins Job에 연결된 GitLab 앱 저장소의 현재 commit을 workspace로 내려받음.
+        // checkout 이후 Jenkins가 전체 commit SHA를 GIT_COMMIT 환경변수로 제공함.
+        checkout scm
+        script {
+          // 이번 Smoke 앱 릴리스의 고정 버전과 Harbor image tag를 동일하게 사용함.
+          env.RELEASE_VERSION = "0.1.1"
+          // 예: 127.0.0.1:18091/slm/cicd-lab-smoke-api:0.1.1
+          // HARBOR_IMAGE_REPO 값은 Jenkins Job 환경 설정에서 전달받음.
+          env.APP_IMAGE = "${HARBOR_IMAGE_REPO}:${env.RELEASE_VERSION}"
+        }
+      }
+    }
+
+    stage('Build Offline App Image') {
+      steps {
+        sh '''
+          # 명령 실패(-e) 또는 정의되지 않은 변수 사용(-u) 시 즉시 Pipeline을 실패시킴.
+          set -eu
+
+          # 외부 네트워크를 차단하고(--network=none), 새 base image를 받지 않음(--pull=false).
+          # 따라서 BASE_IMAGE가 사전에 Docker/Harbor에 존재해야 폐쇄망 빌드가 성공함.
+          # BUILD_REVISION을 이미지 안에 넣어 실제 배포된 commit을 /health에서 확인할 수 있게 함.
+          docker build --network=none --pull=false \
+            --build-arg BASE_IMAGE="$BASE_IMAGE" \
+            --build-arg APP_VERSION="$RELEASE_VERSION" \
+            --build-arg BUILD_REVISION="$GIT_COMMIT" \
+            --build-arg BUILD_MESSAGE="GitLab-Jenkins-Harbor-ArgoCD verified" \
+            -t "$APP_IMAGE" .
+        '''
+      }
+    }
+
+    stage('Unit Test') {
+      steps {
+        sh '''
+          set -eu
+
+          # 방금 만든 앱 이미지로 일회성 테스트 컨테이너를 실행함.
+          # --rm은 테스트 종료 후 컨테이너 객체를 자동 삭제함.
+          # Jenkins workspace는 Jenkins 컨테이너 내부에 있으므로 같은 volume을 읽기 전용으로 연결함.
+          # 테스트 실패 시 docker run의 종료 코드가 0이 아니므로 다음 단계로 진행하지 않음.
+          docker run --rm \
+            -e APP_VERSION="$RELEASE_VERSION" \
+            -e BUILD_REVISION="$GIT_COMMIT" \
+            -e BUILD_MESSAGE="GitLab-Jenkins-Harbor-ArgoCD verified" \
+            --volumes-from slm-cicd-jenkins:ro \
+            "$APP_IMAGE" \
+            python -m unittest discover -s "$WORKSPACE/tests" -v
+        '''
+      }
+    }
+
+    stage('Container Health Test') {
+      steps {
+        sh '''
+          set -eu
+
+          # 완성 이미지를 백그라운드 임시 컨테이너로 실행함.
+          # -P는 컨테이너 8080 포트를 Docker Host의 빈 임시 포트에 자동 연결함.
+          cid="$(docker run -d -P "$APP_IMAGE")"
+
+          # 중간 명령이 실패해도 임시 컨테이너가 남지 않도록 Shell 종료 시 정리함.
+          trap 'docker rm -f "$cid" >/dev/null 2>&1 || true' EXIT
+
+          # Docker가 자동 배정한 Host 포트 번호를 조회함.
+          port="$(docker port "$cid" 8080/tcp | head -1 | sed 's/.*://')"
+
+          # 앱 시작 시간을 고려해 최대 30초 동안 /health를 반복 호출함.
+          # Jenkins는 컨테이너 내부에서 실행되므로 host.docker.internal로 Docker Host에 접근함.
+          ok=0
+          for i in $(seq 1 30); do
+            if curl -fsS "http://host.docker.internal:${port}/health" > health.json; then
+              ok=1
+              break
+            fi
+            sleep 1
+          done
+
+          # /health가 한 번도 성공하지 않았으면 Pipeline을 실패시킴.
+          test "$ok" -eq 1
+
+          # 응답에 현재 Git commit이 포함됐는지 확인하여 과거 이미지 실행을 성공으로 오판하지 않게 함.
+          grep -F "$GIT_COMMIT" health.json
+
+          # 감사 및 사후 확인을 위해 응답 원본을 공용 evidence 디렉터리에 보관함.
+          cp health.json /lab/evidence/jenkins_container_health.json
+
+          # 검증이 끝난 임시 컨테이너를 삭제하고 EXIT 정리 명령을 해제함.
+          docker rm -f "$cid" >/dev/null
+          trap - EXIT
+        '''
+        // Jenkins Build 화면에서도 health.json을 다운로드할 수 있게 보관함.
+        archiveArtifacts artifacts: 'health.json', fingerprint: true
+      }
+    }
+
+    stage('Push Harbor') {
+      steps {
+        sh '''
+          set -eu
+
+          # commit SHA tag가 붙은 앱 이미지를 내부 Harbor에 업로드함.
+          # tee는 push 출력을 화면에 표시하면서 동시에 증적 파일로 저장함.
+          docker push "$APP_IMAGE" | tee harbor_push.log
+
+          # push된 이미지를 다시 참조하여 Registry가 확정한 RepoDigest를 로컬 metadata에 반영함.
+          docker pull "$APP_IMAGE" >/dev/null
+
+          # tag는 변경 가능하지만 digest는 내용 기반 불변 식별자이므로 실제 배포에는 digest를 사용함.
+          IMAGE_DIGEST="$(docker inspect --format='{{index .RepoDigests 0}}' "$APP_IMAGE")"
+          test -n "$IMAGE_DIGEST"
+
+          # 다음 GitOps 단계와 감사 증적에서 사용할 digest와 push 로그를 저장함.
+          printf '%s\n' "$IMAGE_DIGEST" > image_digest.txt
+          cp image_digest.txt /lab/evidence/harbor_image_digest.txt
+          cp harbor_push.log /lab/evidence/harbor_push.log
+        '''
+        // Jenkins Build 산출물에 digest와 Harbor push 로그를 등록함.
+        archiveArtifacts artifacts: 'image_digest.txt,harbor_push.log', fingerprint: true
+      }
+    }
+
+    stage('Update GitOps Repository') {
+      steps {
+        // Jenkins Credentials에 저장된 GitLab 계정을 실행 중에만 환경변수로 주입함.
+        // Jenkins 로그에서는 GITLAB_TOKEN 값이 마스킹됨.
+        withCredentials([
+          usernamePassword(
+            credentialsId: 'gitlab-lab-token',
+            usernameVariable: 'GITLAB_USER',
+            passwordVariable: 'GITLAB_TOKEN'
+          )
+        ]) {
+          sh '''
+            set -eu
+
+            # 이전 실행의 clone 결과가 남아 있으면 삭제하고 GitOps 저장소를 새로 받음.
+            rm -rf gitops-work
+
+            # GitLab 인증정보를 clone URL에 일시적으로 결합함.
+            auth_url="$(printf '%s' "$GITOPS_REPO_URL" | sed "s#http://#http://${GITLAB_USER}:${GITLAB_TOKEN}@#")"
+            git clone "$auth_url" gitops-work
+            cd gitops-work
+
+            # Harbor 단계에서 확정한 불변 image digest를 읽음.
+            IMAGE_DIGEST="$(cat ../image_digest.txt)"
+
+            # Kubernetes Deployment가 새 image digest를 사용하도록 image 필드를 변경함.
+            sed -Ei "s#^([[:space:]]*)image:.*#\\1image: ${IMAGE_DIGEST}#" kubernetes/deployment.yaml
+
+            # 어떤 앱 commit이 배포됐는지 Pod template annotation에도 전체 SHA를 기록함.
+            sed -i "s#^        cicd-lab/revision: .*#        cicd-lab/revision: \\"${GIT_COMMIT}\\"#" kubernetes/deployment.yaml
+
+            # YAML에 새 digest가 실제 들어갔는지 확인하고, 없으면 여기서 실패시킴.
+            grep -F "image: ${IMAGE_DIGEST}" kubernetes/deployment.yaml
+
+            # Jenkins가 생성하는 GitOps commit의 작성자 정보를 설정함.
+            git config user.name "Jenkins CI"
+            git config user.email "jenkins-cicd-lab@example.invalid"
+            git add kubernetes/deployment.yaml
+
+            # YAML이 실제로 바뀐 경우에만 commit하고 GitLab GitOps 저장소에 push함.
+            # [skip ci]는 GitOps commit이 앱 빌드를 다시 유발하는 재귀 실행을 방지하기 위한 표기임.
+            if ! git diff --cached --quiet; then
+              git commit -m "deploy: ${GIT_COMMIT} [skip ci]"
+              git push origin main
+            fi
+
+            # 최종 GitOps commit을 evidence 디렉터리에 기록함.
+            git log -1 --oneline > /lab/evidence/gitops_update.txt
+          '''
+        }
+      }
+    }
+  }
+
+  post {
+    // 앞 단계의 성공/실패와 관계없이 항상 실행되는 사후 정리 구간임.
+    always {
+      sh '''
+        # 현재 앱 이미지를 사용한 임시 테스트 컨테이너가 남아 있으면 제거함.
+        # 실제 Kubernetes Pod는 Docker Host의 이 임시 컨테이너가 아니므로 영향을 받지 않음.
+        docker ps -aq --filter ancestor="$APP_IMAGE" | xargs -r docker rm -f >/dev/null 2>&1 || true
+      '''
+    }
+  }
+}

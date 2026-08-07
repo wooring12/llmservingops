@@ -1,0 +1,12 @@
+kserve:
+  version: v0.19.0
+  createSharedResources: true
+  localmodel:
+    enabled: false
+  controller:
+    deploymentMode: Standard
+    gateway:
+      disableIngressCreation: true
+      ingressGateway:
+        enableGatewayApi: false
+        createGateway: false
