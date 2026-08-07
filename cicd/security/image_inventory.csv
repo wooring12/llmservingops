@@ -1,0 +1,5 @@
+환경,이미지명,태그,Digest,기반OS,SBOM파일,Trivy파일,판정,승인번호
+BASE,airnd-rocky-python,9.8-3.12.12,미정,Rocky Linux 9.8,미정,미정,미검증,미정
+DEV,airnd-dev/slm-smoke-test-api,commit-sha,미정,Rocky Linux 9.8,미정,미정,미검증,미정
+PROD,airnd-prod/slm-smoke-test-api,promote-build,미정,Rocky Linux 9.8,DEV와 동일 SBOM,DEV와 동일 검사대상,DEV와 동일 Digest,미정
+SECURITY,trivy,내부승인버전,미정,공급자이미지,해당없음,자체검사결과,미검증,미정

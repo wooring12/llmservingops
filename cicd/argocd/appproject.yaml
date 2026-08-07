@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: airnd
+  namespace: argocd
+spec:
+  description: AIRND DEV and PROD GitOps boundary
+  sourceRepos:
+    - https://gitlab.internal/airnd/airnd-gitops.git
+  destinations:
+    - namespace: airnd-dev
+      server: https://kubernetes.default.svc
+    - namespace: airnd-prod
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+    - group: ""
+      kind: Service
+    - group: ""
+      kind: ServiceAccount
+    - group: ""
+      kind: ConfigMap
+    - group: ""
+      kind: PersistentVolumeClaim
+    - group: apps
+      kind: Deployment
+    - group: networking.k8s.io
+      kind: NetworkPolicy
+    - group: policy
+      kind: PodDisruptionBudget
+    - group: autoscaling
+      kind: HorizontalPodAutoscaler

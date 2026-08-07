@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: slm-smoke-test-api
+  labels:
+    app.kubernetes.io/name: slm-smoke-test-api
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: slm-smoke-test-api
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+      protocol: TCP

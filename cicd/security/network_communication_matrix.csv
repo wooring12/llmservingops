@@ -1,0 +1,8 @@
+환경,출발지,목적지,포트,프로토콜,용도,승인번호,검증결과
+DEV,Jenkins,GitLab,443,TCP,소스와 GitOps 조회 및 Push,미정,미검증
+DEV,Jenkins,Harbor,443,TCP,기반 이미지 Pull 및 앱 이미지 Push,미정,미검증
+DEV,Argo CD repo-server,GitLab,443,TCP,GitOps 변경 조회,미정,미검증
+DEV,Kubernetes Node,Harbor,443,TCP,배포 이미지 Pull,미정,미검증
+DEV,Argo CD controller,Kubernetes API,6443,TCP,GitOps 상태 적용,미정,미검증
+DEV,Smoke Pod,vLLM Service,실제포트,TCP,모델 API 검증,미정,미검증
+PROD,Smoke Pod,vLLM Service,실제포트,TCP,운영 모델 API 검증,미정,미검증

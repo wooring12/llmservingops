@@ -1,0 +1,15 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: slm-smoke-test-api
+spec:
+  replicas: 1
+  template:
+    spec:
+      containers:
+        - name: smoke-api
+          env:
+            - name: VLLM_BASE_URL
+              value: http://vllm-model-svc.slm-gpu.svc.cluster.local:8011/v1
+            - name: VLLM_MODEL
+              value: openai/gpt-oss-120b

@@ -1,0 +1,59 @@
+jenkins:
+  systemMessage: "SLM CI/CD isolated lab"
+  numExecutors: 1
+  mode: NORMAL
+  scmCheckoutRetryCount: 2
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: admin
+          password: "${JENKINS_ADMIN_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+  crumbIssuer:
+    standard: {}
+  globalNodeProperties:
+    - envVars:
+        env:
+          - key: BASE_IMAGE
+            value: "${BASE_IMAGE}"
+          - key: HARBOR_IMAGE_REPO
+            value: "${HARBOR_IMAGE_REPO}"
+          - key: GITOPS_REPO_URL
+            value: "${GITOPS_REPO_URL}"
+
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - usernamePassword:
+              scope: GLOBAL
+              id: gitlab-lab-token
+              username: oauth2
+              password: "${GITLAB_ACCESS_TOKEN}"
+              description: "GitLab lab repository write token"
+
+jobs:
+  - script: >
+      pipelineJob('slm-smoke-cicd') {
+        description('GitLab source to Harbor image to Argo CD GitOps lab')
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote {
+                  url(System.getenv('GITLAB_APP_REPO_URL'))
+                }
+                branch('*/main')
+              }
+            }
+            scriptPath('Jenkinsfile')
+            lightweight(true)
+          }
+        }
+        triggers {
+          scm('H/1 * * * *')
+        }
+      }

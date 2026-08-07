@@ -1,0 +1,9 @@
+configuration-as-code
+credentials-binding
+git
+git-client:6.6.1
+job-dsl
+pipeline-stage-view
+workflow-aggregator
+workflow-cps:4331.4333.v50a_b_076c5199
+script-security:1402.1405.vc96e74964250

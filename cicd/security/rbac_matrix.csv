@@ -1,0 +1,6 @@
+환경,주체,대상,허용행위,금지행위,구현,검증
+DEV,airnd-dev-users,Pod/Service/Deployment,조회와 로그확인,Secret 조회와 직접 배포,Role/RoleBinding,미검증
+PROD,airnd-prod-viewers,Pod/Service/Deployment,조회와 로그확인,Secret 조회와 직접 변경,Role/RoleBinding,미검증
+PROD,Argo CD ServiceAccount,승인된 AIRND 리소스,GitOps 상태 적용,Cluster 범위 임의 변경,AppProject/RBAC,미검증
+CI,Jenkins Robot Account,Harbor airnd 프로젝트,Pull/Push,관리자 기능,Harbor RBAC,미검증
+CI,Jenkins GitLab Token,앱/GitOps 저장소,Checkout와 DEV GitOps Push,보호된 PROD 직접 Push,GitLab RBAC,미검증

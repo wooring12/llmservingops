@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: airnd-prod
+  namespace: argocd
+spec:
+  project: airnd
+  source:
+    repoURL: https://gitlab.internal/airnd/airnd-gitops.git
+    targetRevision: main
+    path: overlays/airnd-prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: airnd-prod
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=false
+  revisionHistoryLimit: 20
