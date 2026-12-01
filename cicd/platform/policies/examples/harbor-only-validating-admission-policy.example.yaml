@@ -1,0 +1,38 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: airnd-harbor-image-only
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups:
+          - ""
+        apiVersions:
+          - v1
+        operations:
+          - CREATE
+          - UPDATE
+        resources:
+          - pods
+  validations:
+    - expression: object.spec.containers.all(c, c.image.startsWith('harbor.internal/'))
+      message: AIRND Pods must use images from the approved internal Harbor.
+    - expression: object.spec.containers.all(c, c.image.contains('@sha256:'))
+      message: AIRND Pods must pin container images by sha256 digest.
+    - expression: "!has(object.spec.initContainers) || object.spec.initContainers.all(c, c.image.startsWith('harbor.internal/') && c.image.contains('@sha256:'))"
+      message: AIRND init containers must use digest-pinned internal Harbor images.
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: airnd-harbor-image-only
+spec:
+  policyName: airnd-harbor-image-only
+  validationActions:
+    - Deny
+    - Audit
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        airnd.company.io/owner: airnd

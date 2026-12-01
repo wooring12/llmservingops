@@ -1,0 +1,8 @@
+created_at_kst	2026-07-14 00:17:52 KST +0900
+updated_at_kst	2026-07-21 13:27:15 KST +0900
+export_dir	/srv/airgap/EXPORT_NO_GPT_OSS_MODEL_20260714
+gpt_oss_model_directory_included	NO
+gpt_oss_security_reports_included	YES
+smoke_test_image	slm-smoke-test-api_0.3-vllm-dynamic-pip-removed.tar
+smoke_test_dynamic_vllm_base_url	YES
+smoke_test_pip_executable_removed	YES

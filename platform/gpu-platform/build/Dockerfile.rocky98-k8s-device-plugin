@@ -1,0 +1,33 @@
+FROM rockylinux/rockylinux:9.8
+
+ARG SOURCE_IMAGE=nvcr.io/nvidia/k8s-device-plugin:v0.19.3
+ARG COMPONENT_VERSION=v0.19.3
+
+LABEL name="NVIDIA Device Plugin - Rocky Linux 9.8 repackaged"
+LABEL vendor="NVIDIA / locally repackaged"
+LABEL summary="NVIDIA Kubernetes Device Plugin and GFD repackaged on Rocky Linux 9.8 base"
+LABEL version="${COMPONENT_VERSION}-rocky9.8"
+LABEL source.image="${SOURCE_IMAGE}"
+LABEL org.opencontainers.image.base.name="rockylinux/rockylinux:9.8"
+
+RUN dnf -y update \
+    && dnf -y install ca-certificates openssl openssl-libs bash coreutils findutils grep sed procps-ng util-linux shadow-utils \
+    && dnf clean all \
+    && ln -sf /etc/pki/tls/certs/ca-bundle.crt /etc/ssl/certs/ca-certificates.crt
+
+COPY rootfs/usr/bin/nvidia-device-plugin /usr/bin/nvidia-device-plugin
+COPY rootfs/usr/bin/gpu-feature-discovery /usr/bin/gpu-feature-discovery
+COPY rootfs/busybox /busybox
+COPY rootfs/licenses /licenses
+
+RUN chmod 0755 /usr/bin/nvidia-device-plugin /usr/bin/gpu-feature-discovery /busybox/busybox
+
+ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/busybox
+ENV SSL_CERT_FILE=/etc/pki/tls/certs/ca-bundle.crt
+ENV NVIDIA_DISABLE_REQUIRE=true
+ENV NVIDIA_VISIBLE_DEVICES=all
+ENV NVIDIA_DRIVER_CAPABILITIES=compute,utility
+
+WORKDIR /app
+USER 0:0
+ENTRYPOINT ["nvidia-device-plugin"]

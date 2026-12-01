@@ -1,0 +1,38 @@
+# DOCUMENT ONLY: KServe 설치 결정을 기록한 기준 파일이며 Kubernetes 적용 대상이 아니다.
+apiVersion: platform.slm.local/v1alpha1
+kind: KServeInstallProfile
+metadata:
+  name: slm-kserve-standard
+spec:
+  kserveVersion: v0.19.0
+  deploymentMode: Standard
+  initialControllerScope: InferenceService
+  llmInferenceService:
+    enabled: false
+    reason: advanced-gateway-stack-deferred
+  dependencies:
+    certManager:
+      required: true
+      targetVersion: v1.21.1
+      currentState: installed-ready
+    helm:
+      required: true
+      currentState: installed-user-local-v3.21.3
+    yq:
+      requiredForOfficialScripts: true
+      currentState: absent
+    networkController:
+      selected: false
+      candidates:
+        - GatewayAPI
+        - Ingress
+  pilot:
+    model: gpt-oss-20b
+    namespace: slm-gpu
+    storageMode: hostPath
+    modelPath: /srv/models/openai__gpt-oss-20b-complete
+    gpuResourceRequest: 1
+    blockedBy:
+      - existing-vllm-gpu-usage-not-owned-by-kubernetes-resource-request
+      - network-controller-not-selected
+      - installation-images-not-mirrored

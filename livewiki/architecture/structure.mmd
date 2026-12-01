@@ -1,0 +1,365 @@
+graph LR
+  README_md["README.md"]
+  SECURITY_md["SECURITY.md"]
+  airgap["airgap"]
+  airgap_README_md["airgap/README.md"]
+  airgap --> airgap_README_md
+  airgap_checksums["airgap/checksums"]
+  airgap --> airgap_checksums
+  airgap_checksums_slm_smoke_test_api_0_3_vllm_dynamic_pip_removed_tar_sha256["airgap/checksums/slm-smoke-test-api_0.3-vllm-dynamic-pip-removed.tar.sha256"]
+  airgap_checksums --> airgap_checksums_slm_smoke_test_api_0_3_vllm_dynamic_pip_removed_tar_sha256
+  airgap_inventory["airgap/inventory"]
+  airgap --> airgap_inventory
+  airgap_inventory_CONTENTS_dirs_txt["airgap/inventory/CONTENTS.dirs.txt"]
+  airgap_inventory --> airgap_inventory_CONTENTS_dirs_txt
+  airgap_inventory_CONTENTS_files_tsv["airgap/inventory/CONTENTS.files.tsv"]
+  airgap_inventory --> airgap_inventory_CONTENTS_files_tsv
+  airgap_inventory_EXPORT_METADATA_tsv["airgap/inventory/EXPORT_METADATA.tsv"]
+  airgap_inventory --> airgap_inventory_EXPORT_METADATA_tsv
+  airgap_runbooks["airgap/runbooks"]
+  airgap --> airgap_runbooks
+  airgap_runbooks_FULL_IMPORT_MANUAL_md["airgap/runbooks/FULL_IMPORT_MANUAL.md"]
+  airgap_runbooks --> airgap_runbooks_FULL_IMPORT_MANUAL_md
+  airgap_runbooks_README_md["airgap/runbooks/README.md"]
+  airgap_runbooks --> airgap_runbooks_README_md
+  airgap_runbooks_slm_smoke_test_api_0_3_vllm_dynamic_pip_removed_README_md["airgap/runbooks/slm-smoke-test-api_0.3-vllm-dynamic-pip-removed_README.md"]
+  airgap_runbooks --> airgap_runbooks_slm_smoke_test_api_0_3_vllm_dynamic_pip_removed_README_md
+  airgap_runbooks_vllm_rocky98_README_md["airgap/runbooks/vllm-rocky98_README.md"]
+  airgap_runbooks --> airgap_runbooks_vllm_rocky98_README_md
+  automation["automation"]
+  automation_INSTALLATION_STATUS_md["automation/INSTALLATION_STATUS.md"]
+  automation --> automation_INSTALLATION_STATUS_md
+  automation_README_md["automation/README.md"]
+  automation --> automation_README_md
+  automation_auto_sync_once_sh["automation/auto_sync_once.sh"]
+  automation --> automation_auto_sync_once_sh
+  automation_install_user_service_sh["automation/install_user_service.sh"]
+  automation --> automation_install_user_service_sh
+  automation_systemd["automation/systemd"]
+  automation --> automation_systemd
+  automation_systemd_llmservingops_auto_sync_service["automation/systemd/llmservingops-auto-sync.service"]
+  automation_systemd --> automation_systemd_llmservingops_auto_sync_service
+  automation_watch_changes_sh["automation/watch_changes.sh"]
+  automation --> automation_watch_changes_sh
+  cicd["cicd"]
+  cicd_airgap["cicd/airgap"]
+  cicd --> cicd_airgap
+  cicd_airgap_01_import_and_internal_assets_md["cicd/airgap/01_import_and_internal_assets.md"]
+  cicd_airgap --> cicd_airgap_01_import_and_internal_assets_md
+  cicd_airgap_02_replacement_values_env_example["cicd/airgap/02_replacement_values.env.example"]
+  cicd_airgap --> cicd_airgap_02_replacement_values_env_example
+  cicd_airgap_base_image["cicd/airgap/base_image"]
+  cicd_airgap --> cicd_airgap_base_image
+  cicd_airgap_base_image_Dockerfile_repack_nonroot["cicd/airgap/base_image/Dockerfile.repack-nonroot"]
+  cicd_airgap_base_image --> cicd_airgap_base_image_Dockerfile_repack_nonroot
+  cicd_airgap_base_image_README_md["cicd/airgap/base_image/README.md"]
+  cicd_airgap_base_image --> cicd_airgap_base_image_README_md
+  cicd_argocd["cicd/argocd"]
+  cicd --> cicd_argocd
+  cicd_argocd_README_md["cicd/argocd/README.md"]
+  cicd_argocd --> cicd_argocd_README_md
+  cicd_argocd_application_dev_yaml["cicd/argocd/application-dev.yaml"]
+  cicd_argocd --> cicd_argocd_application_dev_yaml
+  cicd_argocd_application_prod_yaml["cicd/argocd/application-prod.yaml"]
+  cicd_argocd --> cicd_argocd_application_prod_yaml
+  cicd_argocd_appproject_yaml["cicd/argocd/appproject.yaml"]
+  cicd_argocd --> cicd_argocd_appproject_yaml
+  cicd_gitops["cicd/gitops"]
+  cicd --> cicd_gitops
+  cicd_gitops_README_md["cicd/gitops/README.md"]
+  cicd_gitops --> cicd_gitops_README_md
+  cicd_gitops_base["cicd/gitops/base"]
+  cicd_gitops --> cicd_gitops_base
+  cicd_gitops_base_deployment_yaml["cicd/gitops/base/deployment.yaml"]
+  cicd_gitops_base --> cicd_gitops_base_deployment_yaml
+  cicd_gitops_base_kustomization_yaml["cicd/gitops/base/kustomization.yaml"]
+  cicd_gitops_base --> cicd_gitops_base_kustomization_yaml
+  cicd_gitops_base_service_yaml["cicd/gitops/base/service.yaml"]
+  cicd_gitops_base --> cicd_gitops_base_service_yaml
+  cicd_gitops_base_serviceaccount_yaml["cicd/gitops/base/serviceaccount.yaml"]
+  cicd_gitops_base --> cicd_gitops_base_serviceaccount_yaml
+  cicd_gitops_overlays["cicd/gitops/overlays"]
+  cicd_gitops --> cicd_gitops_overlays
+  cicd_gitops_overlays_airnd_dev["cicd/gitops/overlays/airnd-dev"]
+  cicd_gitops_overlays --> cicd_gitops_overlays_airnd_dev
+  cicd_gitops_overlays_airnd_dev_deployment_patch_yaml["cicd/gitops/overlays/airnd-dev/deployment-patch.yaml"]
+  cicd_gitops_overlays_airnd_dev --> cicd_gitops_overlays_airnd_dev_deployment_patch_yaml
+  cicd_gitops_overlays_airnd_dev_kustomization_yaml["cicd/gitops/overlays/airnd-dev/kustomization.yaml"]
+  cicd_gitops_overlays_airnd_dev --> cicd_gitops_overlays_airnd_dev_kustomization_yaml
+  cicd_gitops_overlays_airnd_prod["cicd/gitops/overlays/airnd-prod"]
+  cicd_gitops_overlays --> cicd_gitops_overlays_airnd_prod
+  cicd_gitops_overlays_airnd_prod_deployment_patch_yaml["cicd/gitops/overlays/airnd-prod/deployment-patch.yaml"]
+  cicd_gitops_overlays_airnd_prod --> cicd_gitops_overlays_airnd_prod_deployment_patch_yaml
+  cicd_gitops_overlays_airnd_prod_kustomization_yaml["cicd/gitops/overlays/airnd-prod/kustomization.yaml"]
+  cicd_gitops_overlays_airnd_prod --> cicd_gitops_overlays_airnd_prod_kustomization_yaml
+  cicd_jenkins["cicd/jenkins"]
+  cicd --> cicd_jenkins
+  cicd_jenkins_casc_yaml["cicd/jenkins/casc.yaml"]
+  cicd_jenkins --> cicd_jenkins_casc_yaml
+  cicd_jenkins_plugins_txt["cicd/jenkins/plugins.txt"]
+  cicd_jenkins --> cicd_jenkins_plugins_txt
+  cicd_platform["cicd/platform"]
+  cicd --> cicd_platform
+  cicd_platform_README_md["cicd/platform/README.md"]
+  cicd_platform --> cicd_platform_README_md
+  cicd_platform_namespaces["cicd/platform/namespaces"]
+  cicd_platform --> cicd_platform_namespaces
+  cicd_platform_namespaces_airnd_dev_yaml["cicd/platform/namespaces/airnd-dev.yaml"]
+  cicd_platform_namespaces --> cicd_platform_namespaces_airnd_dev_yaml
+  cicd_platform_namespaces_airnd_prod_yaml["cicd/platform/namespaces/airnd-prod.yaml"]
+  cicd_platform_namespaces --> cicd_platform_namespaces_airnd_prod_yaml
+  cicd_platform_policies["cicd/platform/policies"]
+  cicd_platform --> cicd_platform_policies
+  cicd_platform_policies_common["cicd/platform/policies/common"]
+  cicd_platform_policies --> cicd_platform_policies_common
+  cicd_platform_policies_common_allow_approved_client_ingress_yaml["cicd/platform/policies/common/allow-approved-client-ingress.yaml"]
+  cicd_platform_policies_common --> cicd_platform_policies_common_allow_approved_client_ingress_yaml
+  cicd_platform_policies_common_allow_dns_yaml["cicd/platform/policies/common/allow-dns.yaml"]
+  cicd_platform_policies_common --> cicd_platform_policies_common_allow_dns_yaml
+  cicd_platform_policies_common_allow_vllm_egress_yaml["cicd/platform/policies/common/allow-vllm-egress.yaml"]
+  cicd_platform_policies_common --> cicd_platform_policies_common_allow_vllm_egress_yaml
+  cicd_platform_policies_common_default_deny_yaml["cicd/platform/policies/common/default-deny.yaml"]
+  cicd_platform_policies_common --> cicd_platform_policies_common_default_deny_yaml
+  cicd_platform_policies_examples["cicd/platform/policies/examples"]
+  cicd_platform_policies --> cicd_platform_policies_examples
+  cicd_platform_policies_examples_README_md["cicd/platform/policies/examples/README.md"]
+  cicd_platform_policies_examples --> cicd_platform_policies_examples_README_md
+  cicd_platform_policies_examples_harbor_only_validating_admission_policy_example_yaml["cicd/platform/policies/examples/harbor-only-validating-admission-policy.example.yaml"]
+  cicd_platform_policies_examples --> cicd_platform_policies_examples_harbor_only_validating_admission_policy_example_yaml
+  cicd_platform_policies_examples_resourcequota_example_yaml["cicd/platform/policies/examples/resourcequota.example.yaml"]
+  cicd_platform_policies_examples --> cicd_platform_policies_examples_resourcequota_example_yaml
+  cicd_platform_rbac["cicd/platform/rbac"]
+  cicd_platform --> cicd_platform_rbac
+  cicd_platform_rbac_namespace_observer_yaml["cicd/platform/rbac/namespace-observer.yaml"]
+  cicd_platform_rbac --> cicd_platform_rbac_namespace_observer_yaml
+  cicd_runbooks["cicd/runbooks"]
+  cicd --> cicd_runbooks
+  cicd_runbooks_01_initial_setup_md["cicd/runbooks/01_initial_setup.md"]
+  cicd_runbooks --> cicd_runbooks_01_initial_setup_md
+  cicd_runbooks_02_release_dev_to_prod_md["cicd/runbooks/02_release_dev_to_prod.md"]
+  cicd_runbooks --> cicd_runbooks_02_release_dev_to_prod_md
+  cicd_runbooks_03_rollback_md["cicd/runbooks/03_rollback.md"]
+  cicd_runbooks --> cicd_runbooks_03_rollback_md
+  cicd_runbooks_04_troubleshooting_md["cicd/runbooks/04_troubleshooting.md"]
+  cicd_runbooks --> cicd_runbooks_04_troubleshooting_md
+  cicd_runbooks_scripts["cicd/runbooks/scripts"]
+  cicd_runbooks --> cicd_runbooks_scripts
+  cicd_runbooks_scripts_check_prerequisites_sh["cicd/runbooks/scripts/check_prerequisites.sh"]
+  cicd_runbooks_scripts --> cicd_runbooks_scripts_check_prerequisites_sh
+  cicd_runbooks_scripts_collect_evidence_sh["cicd/runbooks/scripts/collect_evidence.sh"]
+  cicd_runbooks_scripts --> cicd_runbooks_scripts_collect_evidence_sh
+  cicd_security["cicd/security"]
+  cicd --> cicd_security
+  cicd_security_change_approval_template_md["cicd/security/change_approval_template.md"]
+  cicd_security --> cicd_security_change_approval_template_md
+  cicd_security_exception_register_csv["cicd/security/exception_register.csv"]
+  cicd_security --> cicd_security_exception_register_csv
+  cicd_security_image_inventory_csv["cicd/security/image_inventory.csv"]
+  cicd_security --> cicd_security_image_inventory_csv
+  cicd_security_logging_and_audit_requirements_md["cicd/security/logging_and_audit_requirements.md"]
+  cicd_security --> cicd_security_logging_and_audit_requirements_md
+  cicd_security_network_communication_matrix_csv["cicd/security/network_communication_matrix.csv"]
+  cicd_security --> cicd_security_network_communication_matrix_csv
+  cicd_security_rbac_matrix_csv["cicd/security/rbac_matrix.csv"]
+  cicd_security --> cicd_security_rbac_matrix_csv
+  cicd_security_release_result_template_md["cicd/security/release_result_template.md"]
+  cicd_security --> cicd_security_release_result_template_md
+  cicd_security_security_acceptance_checklist_md["cicd/security/security_acceptance_checklist.md"]
+  cicd_security --> cicd_security_security_acceptance_checklist_md
+  docs["docs"]
+  docs_architecture["docs/architecture"]
+  docs --> docs_architecture
+  docs_architecture_README_md["docs/architecture/README.md"]
+  docs_architecture --> docs_architecture_README_md
+  docs_architecture_diagrams["docs/architecture/diagrams"]
+  docs_architecture --> docs_architecture_diagrams
+  docs_architecture_diagrams_README_md["docs/architecture/diagrams/README.md"]
+  docs_architecture_diagrams --> docs_architecture_diagrams_README_md
+  docs_architecture_serving_ops_report_md["docs/architecture/serving-ops-report.md"]
+  docs_architecture --> docs_architecture_serving_ops_report_md
+  docs_current_state["docs/current-state"]
+  docs --> docs_current_state
+  docs_current_state_2026_08_07_md["docs/current-state/2026-08-07.md"]
+  docs_current_state --> docs_current_state_2026_08_07_md
+  docs_decisions["docs/decisions"]
+  docs --> docs_decisions
+  docs_decisions_model_catalog_yaml["docs/decisions/model-catalog.yaml"]
+  docs_decisions --> docs_decisions_model_catalog_yaml
+  docs_decisions_serving_platform_decisions_md["docs/decisions/serving-platform-decisions.md"]
+  docs_decisions --> docs_decisions_serving_platform_decisions_md
+  docs_history["docs/history"]
+  docs --> docs_history
+  docs_history_README_md["docs/history/README.md"]
+  docs_history --> docs_history_README_md
+  docs_history_fallback_experiment_20260804_md["docs/history/fallback-experiment-20260804.md"]
+  docs_history --> docs_history_fallback_experiment_20260804_md
+  docs_history_litellm_install_result_20260804_md["docs/history/litellm-install-result-20260804.md"]
+  docs_history --> docs_history_litellm_install_result_20260804_md
+  docs_history_project_evolution_md["docs/history/project-evolution.md"]
+  docs_history --> docs_history_project_evolution_md
+  evidence["evidence"]
+  evidence_selector_persistence["evidence/selector-persistence"]
+  evidence --> evidence_selector_persistence
+  evidence_selector_persistence_00_namespace_service_yaml["evidence/selector-persistence/00-namespace-service.yaml"]
+  evidence_selector_persistence --> evidence_selector_persistence_00_namespace_service_yaml
+  evidence_selector_persistence_01_standalone_pods_yaml["evidence/selector-persistence/01-standalone-pods.yaml"]
+  evidence_selector_persistence --> evidence_selector_persistence_01_standalone_pods_yaml
+  evidence_selector_persistence_02_deployments_yaml["evidence/selector-persistence/02-deployments.yaml"]
+  evidence_selector_persistence --> evidence_selector_persistence_02_deployments_yaml
+  evidence_selector_persistence_COMMAND_ACTION_RESULT_HISTORY_md["evidence/selector-persistence/COMMAND_ACTION_RESULT_HISTORY.md"]
+  evidence_selector_persistence --> evidence_selector_persistence_COMMAND_ACTION_RESULT_HISTORY_md
+  evidence_selector_persistence_RESULTS_md["evidence/selector-persistence/RESULTS.md"]
+  evidence_selector_persistence --> evidence_selector_persistence_RESULTS_md
+  platform["platform"]
+  platform_gpu_platform["platform/gpu-platform"]
+  platform --> platform_gpu_platform
+  platform_gpu_platform_IMAGE_INVENTORY_tsv["platform/gpu-platform/IMAGE_INVENTORY.tsv"]
+  platform_gpu_platform --> platform_gpu_platform_IMAGE_INVENTORY_tsv
+  platform_gpu_platform_README_md["platform/gpu-platform/README.md"]
+  platform_gpu_platform --> platform_gpu_platform_README_md
+  platform_gpu_platform_build["platform/gpu-platform/build"]
+  platform_gpu_platform --> platform_gpu_platform_build
+  platform_gpu_platform_build_Dockerfile_rocky98_container_toolkit["platform/gpu-platform/build/Dockerfile.rocky98-container-toolkit"]
+  platform_gpu_platform_build --> platform_gpu_platform_build_Dockerfile_rocky98_container_toolkit
+  platform_gpu_platform_build_Dockerfile_rocky98_gpu_operator["platform/gpu-platform/build/Dockerfile.rocky98-gpu-operator"]
+  platform_gpu_platform_build --> platform_gpu_platform_build_Dockerfile_rocky98_gpu_operator
+  platform_gpu_platform_build_Dockerfile_rocky98_k8s_device_plugin["platform/gpu-platform/build/Dockerfile.rocky98-k8s-device-plugin"]
+  platform_gpu_platform_build --> platform_gpu_platform_build_Dockerfile_rocky98_k8s_device_plugin
+  platform_gpu_platform_build_Dockerfile_rocky98_k8s_mig_manager["platform/gpu-platform/build/Dockerfile.rocky98-k8s-mig-manager"]
+  platform_gpu_platform_build --> platform_gpu_platform_build_Dockerfile_rocky98_k8s_mig_manager
+  platform_gpu_platform_build_Dockerfile_rocky98_node_feature_discovery["platform/gpu-platform/build/Dockerfile.rocky98-node-feature-discovery"]
+  platform_gpu_platform_build --> platform_gpu_platform_build_Dockerfile_rocky98_node_feature_discovery
+  platform_gpu_platform_build_build_required_rocky98_components_sh["platform/gpu-platform/build/build_required_rocky98_components.sh"]
+  platform_gpu_platform_build --> platform_gpu_platform_build_build_required_rocky98_components_sh
+  platform_gpu_platform_build_manual_repack_required_rocky98_components_py["platform/gpu-platform/build/manual_repack_required_rocky98_components.py"]
+  platform_gpu_platform_build --> platform_gpu_platform_build_manual_repack_required_rocky98_components_py
+  platform_gpu_platform_build_values_rocky98_all_required_template_yaml["platform/gpu-platform/build/values-rocky98-all-required-template.yaml"]
+  platform_gpu_platform_build --> platform_gpu_platform_build_values_rocky98_all_required_template_yaml
+  platform_gpu_platform_manifests["platform/gpu-platform/manifests"]
+  platform_gpu_platform --> platform_gpu_platform_manifests
+  platform_gpu_platform_manifests_containerd_import_helper_yaml["platform/gpu-platform/manifests/containerd-import-helper.yaml"]
+  platform_gpu_platform_manifests --> platform_gpu_platform_manifests_containerd_import_helper_yaml
+  platform_gpu_platform_manifests_gpu_alloc_smoke_pod_yaml["platform/gpu-platform/manifests/gpu-alloc-smoke-pod.yaml"]
+  platform_gpu_platform_manifests --> platform_gpu_platform_manifests_gpu_alloc_smoke_pod_yaml
+  platform_gpu_platform_manifests_smoke_dynamic_api_test_yaml["platform/gpu-platform/manifests/smoke-dynamic-api-test.yaml"]
+  platform_gpu_platform_manifests --> platform_gpu_platform_manifests_smoke_dynamic_api_test_yaml
+  platform_gpu_platform_manifests_smoke_qwen3_coder_480b_awq_yaml["platform/gpu-platform/manifests/smoke-qwen3-coder-480b-awq.yaml"]
+  platform_gpu_platform_manifests --> platform_gpu_platform_manifests_smoke_qwen3_coder_480b_awq_yaml
+  platform_gpu_platform_manifests_vllm_kure_rocky_serving_test_yaml["platform/gpu-platform/manifests/vllm-kure-rocky-serving-test.yaml"]
+  platform_gpu_platform_manifests --> platform_gpu_platform_manifests_vllm_kure_rocky_serving_test_yaml
+  platform_gpu_platform_manifests_vllm_qwen3_coder_480b_awq_4gpu_yaml["platform/gpu-platform/manifests/vllm-qwen3-coder-480b-awq-4gpu.yaml"]
+  platform_gpu_platform_manifests --> platform_gpu_platform_manifests_vllm_qwen3_coder_480b_awq_4gpu_yaml
+  platform_gpu_platform_reports["platform/gpu-platform/reports"]
+  platform_gpu_platform --> platform_gpu_platform_reports
+  platform_gpu_platform_reports_gpu_operator_install_result_20260722_md["platform/gpu-platform/reports/gpu_operator_install_result_20260722.md"]
+  platform_gpu_platform_reports --> platform_gpu_platform_reports_gpu_operator_install_result_20260722_md
+  platform_gpu_platform_reports_rocky98_gpu_operator_v26_3_3_repack_trivy_summary_md["platform/gpu-platform/reports/rocky98-gpu-operator_v26.3.3-repack.trivy_summary.md"]
+  platform_gpu_platform_reports --> platform_gpu_platform_reports_rocky98_gpu_operator_v26_3_3_repack_trivy_summary_md
+  platform_gpu_platform_reports_rocky_required_images_serving_test_20260722_md["platform/gpu-platform/reports/rocky_required_images_serving_test_20260722.md"]
+  platform_gpu_platform_reports --> platform_gpu_platform_reports_rocky_required_images_serving_test_20260722_md
+  platform_kserve["platform/kserve"]
+  platform --> platform_kserve
+  platform_kserve_README_md["platform/kserve/README.md"]
+  platform_kserve --> platform_kserve_README_md
+  platform_kserve_install["platform/kserve/install"]
+  platform_kserve --> platform_kserve_install
+  platform_kserve_install_README_md["platform/kserve/install/README.md"]
+  platform_kserve_install --> platform_kserve_install_README_md
+  platform_kserve_install_install_profile_yaml["platform/kserve/install/install-profile.yaml"]
+  platform_kserve_install --> platform_kserve_install_install_profile_yaml
+  platform_kserve_install_kserve_core_values_yaml["platform/kserve/install/kserve-core-values.yaml"]
+  platform_kserve_install --> platform_kserve_install_kserve_core_values_yaml
+  platform_kserve_labs["platform/kserve/labs"]
+  platform_kserve --> platform_kserve_labs
+  platform_kserve_labs_lifecycle_smoke["platform/kserve/labs/lifecycle-smoke"]
+  platform_kserve_labs --> platform_kserve_labs_lifecycle_smoke
+  platform_kserve_labs_lifecycle_smoke_inferenceservice_yaml["platform/kserve/labs/lifecycle-smoke/inferenceservice.yaml"]
+  platform_kserve_labs_lifecycle_smoke --> platform_kserve_labs_lifecycle_smoke_inferenceservice_yaml
+  platform_kserve_labs_lifecycle_smoke_namespace_yaml["platform/kserve/labs/lifecycle-smoke/namespace.yaml"]
+  platform_kserve_labs_lifecycle_smoke --> platform_kserve_labs_lifecycle_smoke_namespace_yaml
+  platform_kserve_labs_three_model_smoke["platform/kserve/labs/three-model-smoke"]
+  platform_kserve_labs --> platform_kserve_labs_three_model_smoke
+  platform_kserve_labs_three_model_smoke_README_md["platform/kserve/labs/three-model-smoke/README.md"]
+  platform_kserve_labs_three_model_smoke --> platform_kserve_labs_three_model_smoke_README_md
+  platform_kserve_labs_three_model_smoke_models_yaml["platform/kserve/labs/three-model-smoke/models.yaml"]
+  platform_kserve_labs_three_model_smoke --> platform_kserve_labs_three_model_smoke_models_yaml
+  platform_kserve_labs_three_model_smoke_namespaces_yaml["platform/kserve/labs/three-model-smoke/namespaces.yaml"]
+  platform_kserve_labs_three_model_smoke --> platform_kserve_labs_three_model_smoke_namespaces_yaml
+  platform_kserve_labs_three_model_smoke_smoke_yaml["platform/kserve/labs/three-model-smoke/smoke.yaml"]
+  platform_kserve_labs_three_model_smoke --> platform_kserve_labs_three_model_smoke_smoke_yaml
+  platform_kserve_reference_fallback["platform/kserve/reference-fallback"]
+  platform_kserve --> platform_kserve_reference_fallback
+  platform_kserve_reference_fallback_README_md["platform/kserve/reference-fallback/README.md"]
+  platform_kserve_reference_fallback --> platform_kserve_reference_fallback_README_md
+  platform_kserve_reference_fallback_gpt_oss_120b_isvc_yaml["platform/kserve/reference-fallback/gpt-oss-120b-isvc.yaml"]
+  platform_kserve_reference_fallback --> platform_kserve_reference_fallback_gpt_oss_120b_isvc_yaml
+  platform_kserve_reference_fallback_gpt_oss_20b_isvc_yaml["platform/kserve/reference-fallback/gpt-oss-20b-isvc.yaml"]
+  platform_kserve_reference_fallback --> platform_kserve_reference_fallback_gpt_oss_20b_isvc_yaml
+  platform_kserve_reference_fallback_vllm_gpt_oss_120b_manual_yaml["platform/kserve/reference-fallback/vllm-gpt-oss-120b-manual.yaml"]
+  platform_kserve_reference_fallback --> platform_kserve_reference_fallback_vllm_gpt_oss_120b_manual_yaml
+  platform_litellm["platform/litellm"]
+  platform --> platform_litellm
+  platform_litellm_README_md["platform/litellm/README.md"]
+  platform_litellm --> platform_litellm_README_md
+  platform_litellm_fallback_reference["platform/litellm/fallback-reference"]
+  platform_litellm --> platform_litellm_fallback_reference
+  platform_litellm_fallback_reference_LITELLM_INSTALL_COMMANDS_md["platform/litellm/fallback-reference/LITELLM_INSTALL_COMMANDS.md"]
+  platform_litellm_fallback_reference --> platform_litellm_fallback_reference_LITELLM_INSTALL_COMMANDS_md
+  platform_litellm_fallback_reference_README_md["platform/litellm/fallback-reference/README.md"]
+  platform_litellm_fallback_reference --> platform_litellm_fallback_reference_README_md
+  platform_litellm_fallback_reference_config_yaml["platform/litellm/fallback-reference/config.yaml"]
+  platform_litellm_fallback_reference --> platform_litellm_fallback_reference_config_yaml
+  platform_litellm_fallback_reference_deployment_yaml["platform/litellm/fallback-reference/deployment.yaml"]
+  platform_litellm_fallback_reference --> platform_litellm_fallback_reference_deployment_yaml
+  platform_litellm_fallback_reference_kustomization_yaml["platform/litellm/fallback-reference/kustomization.yaml"]
+  platform_litellm_fallback_reference --> platform_litellm_fallback_reference_kustomization_yaml
+  platform_litellm_fallback_reference_namespace_yaml["platform/litellm/fallback-reference/namespace.yaml"]
+  platform_litellm_fallback_reference --> platform_litellm_fallback_reference_namespace_yaml
+  platform_litellm_fallback_reference_secret_example_yaml["platform/litellm/fallback-reference/secret.example.yaml"]
+  platform_litellm_fallback_reference --> platform_litellm_fallback_reference_secret_example_yaml
+  platform_litellm_fallback_reference_service_yaml["platform/litellm/fallback-reference/service.yaml"]
+  platform_litellm_fallback_reference --> platform_litellm_fallback_reference_service_yaml
+  security["security"]
+  security_modelscan["security/modelscan"]
+  security --> security_modelscan
+  security_modelscan_modelscan_result_judgement_20260714_csv["security/modelscan/modelscan_result_judgement_20260714.csv"]
+  security_modelscan --> security_modelscan_modelscan_result_judgement_20260714_csv
+  security_modelscan_modelscan_result_judgement_20260714_md["security/modelscan/modelscan_result_judgement_20260714.md"]
+  security_modelscan --> security_modelscan_modelscan_result_judgement_20260714_md
+  security_sbom["security/sbom"]
+  security --> security_sbom
+  security_sbom_file_level_sbom_summary_20260714_md["security/sbom/file_level_sbom_summary_20260714.md"]
+  security_sbom --> security_sbom_file_level_sbom_summary_20260714_md
+  security_slm_smoke_test_api_0_3_pip_removal_verification_20260721_md["security/slm-smoke-test-api_0.3_pip_removal_verification_20260721.md"]
+  security --> security_slm_smoke_test_api_0_3_pip_removal_verification_20260721_md
+  security_slm_smoke_test_api_0_3_update_summary_20260721_md["security/slm-smoke-test-api_0.3_update_summary_20260721.md"]
+  security --> security_slm_smoke_test_api_0_3_update_summary_20260721_md
+  security_trivy["security/trivy"]
+  security --> security_trivy
+  security_trivy_rocky98_vllm_0_23_0_py31212_pip_removed_vuln_txt["security/trivy/rocky98-vllm_0.23.0-py31212-pip-removed.vuln.txt"]
+  security_trivy --> security_trivy_rocky98_vllm_0_23_0_py31212_pip_removed_vuln_txt
+  security_trivy_slm_smoke_test_api_0_3_vllm_dynamic_pip_removed_vuln_txt["security/trivy/slm-smoke-test-api_0.3-vllm-dynamic-pip-removed.vuln.txt"]
+  security_trivy --> security_trivy_slm_smoke_test_api_0_3_vllm_dynamic_pip_removed_vuln_txt
+  smoke["smoke"]
+  smoke_app["smoke/app"]
+  smoke --> smoke_app
+  smoke_app_README_md["smoke/app/README.md"]
+  smoke_app --> smoke_app_README_md
+  smoke_app_app["smoke/app/app"]
+  smoke_app --> smoke_app_app
+  smoke_app_app___init___py["smoke/app/app/__init__.py"]
+  smoke_app_app --> smoke_app_app___init___py
+  smoke_app_app_main_py["smoke/app/app/main.py"]
+  smoke_app_app --> smoke_app_app_main_py
+  smoke_app_requirements_txt["smoke/app/requirements.txt"]
+  smoke_app --> smoke_app_requirements_txt
+  smoke_app_scripts["smoke/app/scripts"]
+  smoke_app --> smoke_app_scripts
+  smoke_app_scripts_build_image_sh["smoke/app/scripts/build_image.sh"]
+  smoke_app_scripts --> smoke_app_scripts_build_image_sh
+  smoke_app_scripts_run_container_sh["smoke/app/scripts/run_container.sh"]
+  smoke_app_scripts --> smoke_app_scripts_run_container_sh
+  smoke_app_tests["smoke/app/tests"]
+  smoke_app --> smoke_app_tests
+  smoke_app_tests_test_build_metadata_py["smoke/app/tests/test_build_metadata.py"]
+  smoke_app_tests --> smoke_app_tests_test_build_metadata_py

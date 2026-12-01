@@ -1,0 +1,18 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-approved-client-ingress
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: slm-smoke-test-api
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              airnd.company.io/smoke-client: allowed
+      ports:
+        - protocol: TCP
+          port: 8080

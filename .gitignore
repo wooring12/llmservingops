@@ -1,0 +1,48 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+!.env.*.example
+**/secrets/**
+**/*token*
+**/*password*
+**/*cookie*
+*.pem
+*.key
+
+# Large runtime artifacts
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.gguf
+
+# Model, registry, cache, and raw runtime data
+models/
+**/harbor-data/**
+**/gitlab/data/**
+**/gitlab/logs/**
+**/.trivy-cache/**
+**/trivy-cache/**
+**/results/**
+**/evidence/raw/**
+**/.build-work/**
+
+# Development state
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store
+
+# livewiki:start
+.livewiki/
+# livewiki:end

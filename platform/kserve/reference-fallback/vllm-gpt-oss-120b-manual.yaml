@@ -1,0 +1,56 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: vllm-gpt-oss-120b
+  namespace: slm-gpu
+  labels:
+    app: vllm-gpt-oss-120b
+spec:
+  runtimeClassName: nvidia
+  hostIPC: true
+  nodeSelector:
+    kubernetes.io/hostname: gpu-worker-01
+  containers:
+    - name: vllm
+      image: rocky98-vllm:0.23.0-py31212-pip-removed
+      imagePullPolicy: IfNotPresent
+      env:
+        - name: VLLM_USE_FLASHINFER_SAMPLER
+          value: "0"
+        - name: NVIDIA_VISIBLE_DEVICES
+          value: GPU-00000000-0000-0000-0000-000000000001
+      args:
+        - serve
+        - /models/gpt-oss-120b
+        - --host
+        - 0.0.0.0
+        - --port
+        - "8000"
+        - --served-model-name
+        - openai/gpt-oss-120b
+        - --gpu-memory-utilization
+        - "0.90"
+        - --max-model-len
+        - "32768"
+        - --enforce-eager
+      ports:
+        - name: http
+          containerPort: 8000
+          protocol: TCP
+      readinessProbe:
+        httpGet:
+          path: /health
+          port: http
+        periodSeconds: 10
+        timeoutSeconds: 1
+        failureThreshold: 90
+      volumeMounts:
+        - name: model
+          mountPath: /models/gpt-oss-120b
+          readOnly: true
+  volumes:
+    - name: model
+      hostPath:
+        path: /srv/models/openai__gpt-oss-120b-complete
+        type: Directory
+  restartPolicy: Never

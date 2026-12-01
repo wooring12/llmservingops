@@ -1,0 +1,79 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: vllm-qwen3-coder-480b-awq
+  namespace: slm-gpu
+  labels:
+    app: vllm-qwen3-coder-480b-awq
+spec:
+  runtimeClassName: nvidia
+  restartPolicy: Never
+  hostIPC: true
+  nodeSelector:
+    kubernetes.io/hostname: gpu-worker-01
+  containers:
+    - name: vllm
+      image: rocky98-vllm:0.23.0-py31212-pip-removed
+      imagePullPolicy: IfNotPresent
+      env:
+        - name: VLLM_USE_FLASHINFER_SAMPLER
+          value: "0"
+      args:
+        - serve
+        - /models/qwen3-coder-480b-awq
+        - --host
+        - "0.0.0.0"
+        - --port
+        - "8000"
+        - --trust-remote-code
+        - --enable-auto-tool-choice
+        - --tool-call-parser
+        - qwen3_coder
+        - --served-model-name
+        - QuantTrio/Qwen3-Coder-480B-A35B-Instruct-AWQ
+        - --tensor-parallel-size
+        - "4"
+        - --enable-expert-parallel
+        - --dtype
+        - auto
+        - --max-num-seqs
+        - "1"
+        - --gpu-memory-utilization
+        - "0.85"
+      ports:
+        - containerPort: 8000
+          name: http
+      volumeMounts:
+        - name: qwen3-coder-480b-awq-model
+          mountPath: /models/qwen3-coder-480b-awq
+          readOnly: true
+        - name: shm
+          mountPath: /dev/shm
+      resources:
+        requests:
+          nvidia.com/gpu: 4
+        limits:
+          nvidia.com/gpu: 4
+  volumes:
+    - name: qwen3-coder-480b-awq-model
+      hostPath:
+        path: /srv/models/QuantTrio__Qwen3-Coder-480B-A35B-Instruct-AWQ
+        type: Directory
+    - name: shm
+      emptyDir:
+        medium: Memory
+        sizeLimit: 32Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vllm-qwen3-coder-480b-awq-svc
+  namespace: slm-gpu
+spec:
+  type: ClusterIP
+  selector:
+    app: vllm-qwen3-coder-480b-awq
+  ports:
+    - name: http
+      port: 8048
+      targetPort: 8000

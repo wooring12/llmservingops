@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: containerd-import-helper
+  namespace: gpu-operator
+  labels:
+    app: containerd-import-helper
+spec:
+  restartPolicy: Never
+  nodeSelector:
+    kubernetes.io/hostname: gpu-worker-01
+  containers:
+    - name: helper
+      image: 127.0.0.1:18091/slm/rocky98-gpu-operator:v26.3.3-repack
+      imagePullPolicy: IfNotPresent
+      command: ["/bin/sh", "-c", "sleep 3600"]
+      securityContext:
+        privileged: true
+        runAsUser: 0
+      volumeMounts:
+        - name: host-root
+          mountPath: /host
+        - name: airgap-data
+          mountPath: /airgap-data
+        - name: k3s-run
+          mountPath: /run/k3s
+  volumes:
+    - name: host-root
+      hostPath:
+        path: /
+        type: Directory
+    - name: airgap-data
+      hostPath:
+        path: /srv/airgap
+        type: Directory
+    - name: k3s-run
+      hostPath:
+        path: /run/k3s
+        type: Directory

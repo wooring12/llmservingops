@@ -1,0 +1,69 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: vllm-kure-rocky-test
+  namespace: slm-gpu
+  labels:
+    app: vllm-kure-rocky-test
+spec:
+  runtimeClassName: nvidia
+  restartPolicy: Never
+  hostIPC: true
+  nodeSelector:
+    kubernetes.io/hostname: gpu-worker-01
+  containers:
+    - name: vllm
+      image: rocky98-vllm:0.23.0-py31212-pip-removed
+      imagePullPolicy: IfNotPresent
+      env:
+        - name: VLLM_USE_FLASHINFER_SAMPLER
+          value: "0"
+      args:
+        - serve
+        - /models/KURE-v1
+        - --host
+        - "0.0.0.0"
+        - --port
+        - "8000"
+        - --trust-remote-code
+        - --runner
+        - pooling
+        - --served-model-name
+        - nlpai-lab/KURE-v1
+        - --dtype
+        - float16
+        - --max-model-len
+        - "8192"
+        - --gpu-memory-utilization
+        - "0.20"
+      ports:
+        - containerPort: 8000
+          name: http
+      volumeMounts:
+        - name: kure-model
+          mountPath: /models/KURE-v1
+          readOnly: true
+      resources:
+        requests:
+          nvidia.com/gpu: 1
+        limits:
+          nvidia.com/gpu: 1
+  volumes:
+    - name: kure-model
+      hostPath:
+        path: /srv/models/KURE-v1
+        type: Directory
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vllm-kure-rocky-test-svc
+  namespace: slm-gpu
+spec:
+  type: ClusterIP
+  selector:
+    app: vllm-kure-rocky-test
+  ports:
+    - name: http
+      port: 8012
+      targetPort: 8000

@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: slm-smoke-models
+  labels:
+    slm-experiment: three-model-smoke
+  annotations:
+    purpose: KServe LLM VLM embedding model experiment
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: slm-smoke-client
+  labels:
+    slm-experiment: three-model-smoke
+  annotations:
+    purpose: Cross-namespace smoke test client

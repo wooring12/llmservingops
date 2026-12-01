@@ -1,0 +1,16 @@
+%%{init: {"themeCSS": ".relation { stroke: transparent !important; }"}}%%
+classDiagram
+  direction TB
+  class class_1["BuildMetadataTest"] {
+    +test_default_commands_include_vlm_image()
+    +test_health_exposes_pipeline_revision()
+    +test_only_two_application_routes_are_exposed()
+    +test_target_service_address_and_model_are_required()
+  }
+  class class_2["FullSmokeRunTest"] {
+    +_success_result()
+    +_unsupported_result()
+    +test_full_run_calls_every_probe_and_normalizes_results()
+    +test_network_failure_is_preserved_while_remaining_probes_continue()
+  }
+  class_1 -- class_2

@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: smoke-qwen3-coder-480b-awq
+  namespace: slm-dev
+  labels:
+    app: smoke-qwen3-coder-480b-awq
+spec:
+  restartPolicy: Never
+  containers:
+    - name: smoke
+      image: docker.io/library/slm-smoke-test-api:0.3-vllm-dynamic-pip-removed
+      imagePullPolicy: IfNotPresent
+      ports:
+        - containerPort: 8080
+          name: http
+      env:
+        - name: PORT
+          value: "8080"
+        - name: RESULT_DIR
+          value: "/app/results"
+        - name: VLLM_BASE_URL
+          value: "http://vllm-qwen3-coder-480b-awq-svc.slm-gpu.svc.cluster.local:8048/v1"
+        - name: VLLM_MODEL
+          value: "QuantTrio/Qwen3-Coder-480B-A35B-Instruct-AWQ"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: smoke-qwen3-coder-480b-awq-svc
+  namespace: slm-dev
+spec:
+  type: NodePort
+  selector:
+    app: smoke-qwen3-coder-480b-awq
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+      nodePort: 30084

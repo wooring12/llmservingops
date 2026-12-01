@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-vllm-egress
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: slm-smoke-test-api
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              airnd.company.io/network-zone: ai-model-serving
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/component: vllm
+      ports:
+        - protocol: TCP
+          port: 8000

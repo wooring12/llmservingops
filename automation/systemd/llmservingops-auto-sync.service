@@ -1,0 +1,15 @@
+[Unit]
+Description=LLM ServingOps repository change watcher and Git auto-sync
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/llmservingops/auto-sync.env
+ExecStart=/usr/bin/bash ${REPO_ROOT}/automation/watch_changes.sh
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

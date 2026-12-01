@@ -1,0 +1,44 @@
+# DOCUMENT ONLY: 플랫폼 모델 ID와 백엔드 매핑의 기준 파일이며 Kubernetes 적용 대상이 아니다.
+apiVersion: platform.slm.local/v1alpha1
+kind: ModelCatalog
+metadata:
+  name: helpnow-model-catalog
+spec:
+  immutableIdPolicy: logical-contract-name
+  models:
+    - logicalModelId: helpnow-reasoning-v1
+      idStatus: proposed-not-registered
+      displayName: 업무지원 추론 모델
+      backend:
+        family: gpt-oss
+        size: 120b
+        vllmServedName: openai/gpt-oss-120b
+        providerModel: hosted_vllm/openai/gpt-oss-120b
+        apiBase: http://vllm-gpt-oss-120b-svc.slm-gpu.svc.cluster.local:8011/v1
+        currentReadiness: ready
+        modelPath: /srv/models/openai__gpt-oss-120b-complete
+      initialLiteLLMExposure: enabled
+    - logicalModelId: helpnow-fast-v1
+      idStatus: proposed-not-registered
+      displayName: 업무지원 고속 모델
+      backend:
+        family: gpt-oss
+        size: 20b
+        vllmServedName: openai/gpt-oss-20b
+        providerModel: hosted_vllm/openai/gpt-oss-20b
+        apiBase: http://vllm-gpt-oss-20b-svc.slm-gpu.svc.cluster.local:8020/v1
+        currentReadiness: no-ready-endpoint
+        modelPath: /srv/models/openai__gpt-oss-20b-complete
+      initialLiteLLMExposure: disabled-until-backend-ready
+    - logicalModelId: helpnow-coding-v1
+      idStatus: proposed-not-registered
+      displayName: 업무지원 코딩 모델
+      backend:
+        family: qwen3-coder
+        size: 480b-awq
+        vllmServedName: QuantTrio/Qwen3-Coder-480B-A35B-Instruct-AWQ
+        providerModel: hosted_vllm/QuantTrio/Qwen3-Coder-480B-A35B-Instruct-AWQ
+        apiBase: http://vllm-qwen3-coder-480b-awq-svc.slm-gpu.svc.cluster.local:8048/v1
+        currentReadiness: failed-pod-no-ready-endpoint
+        modelPath: /models/qwen3-coder-480b-awq
+      initialLiteLLMExposure: disabled-until-backend-ready

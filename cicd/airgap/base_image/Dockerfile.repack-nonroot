@@ -1,0 +1,33 @@
+ARG SOURCE_IMAGE=harbor.internal/base/airnd-rocky-python-source:9.8-3.12.12
+FROM ${SOURCE_IMAGE}
+
+USER 0:0
+
+RUN set -eu; \
+    python_binary="$(readlink -f /opt/venv/bin/python)"; \
+    case "$python_binary" in \
+      /root/*) \
+        python_home="$(dirname "$(dirname "$python_binary")")"; \
+        python_name="$(basename "$python_binary")"; \
+        cp -a "$python_home" /opt/python-runtime; \
+        ln -snf "/opt/python-runtime/bin/${python_name}" /opt/venv/bin/python; \
+        ln -snf python /opt/venv/bin/python3; \
+        ln -snf python /opt/venv/bin/python3.12; \
+        ;; \
+      /opt/*) \
+        ;; \
+      *) \
+        printf 'Unsupported Python location: %s\n' "$python_binary" >&2; \
+        exit 1; \
+        ;; \
+    esac; \
+    chmod -R a+rX /opt/python-runtime /opt/venv 2>/dev/null || true; \
+    /opt/venv/bin/python --version
+
+WORKDIR /app
+
+USER 10001:10001
+
+RUN /opt/venv/bin/python -c 'import fastapi,httpx,uvicorn; print("non-root runtime: OK")'
+
+CMD ["/opt/venv/bin/python", "--version"]

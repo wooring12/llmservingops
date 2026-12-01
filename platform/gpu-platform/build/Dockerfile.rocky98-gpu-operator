@@ -1,0 +1,40 @@
+FROM rockylinux/rockylinux:9.8
+
+ARG SOURCE_IMAGE=nvcr.io/nvidia/gpu-operator:v26.3.3
+ARG SOURCE_DIGEST=sha256:6584c36f153d18cfce284f7e5bc477887ce3c1ac566dc795bd80c9af6c6488f7
+ARG GPU_OPERATOR_VERSION=v26.3.3
+
+LABEL name="NVIDIA GPU Operator - Rocky Linux 9.8 repackaged"
+LABEL vendor="NVIDIA / locally repackaged"
+LABEL summary="NVIDIA GPU Operator repackaged on Rocky Linux 9.8 base"
+LABEL version="${GPU_OPERATOR_VERSION}-rocky9.8"
+LABEL source.image="${SOURCE_IMAGE}"
+LABEL source.digest="${SOURCE_DIGEST}"
+LABEL org.opencontainers.image.base.name="rockylinux/rockylinux:9.8"
+LABEL org.opencontainers.image.title="NVIDIA GPU Operator Rocky Linux 9.8 repackaged image"
+
+RUN dnf -y update \
+    && dnf -y install ca-certificates openssl openssl-libs bash libstdc++ shadow-utils findutils grep sed procps-ng \
+    && dnf clean all \
+    && groupadd -g 65532 nonroot \
+    && useradd -u 65532 -g 65532 -M -r -s /sbin/nologin nonroot
+
+COPY extracted/usr/bin/gpu-operator /usr/bin/gpu-operator
+COPY extracted/usr/bin/manage-crds /usr/bin/manage-crds
+COPY extracted/usr/bin/nvidia-validator /usr/bin/nvidia-validator
+COPY extracted/usr/bin/vectorAdd /usr/bin/vectorAdd
+COPY extracted/usr/bin/gather /usr/bin/gather
+COPY extracted/opt/gpu-operator /opt/gpu-operator
+COPY extracted/opt/validator /opt/validator
+COPY extracted/licenses /licenses
+
+RUN chmod 0755 /usr/bin/gpu-operator /usr/bin/manage-crds /usr/bin/nvidia-validator /usr/bin/vectorAdd /usr/bin/gather \
+    && ln -sf /etc/pki/tls/certs/ca-bundle.crt /etc/ssl/certs/ca-certificates.crt
+
+ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ENV SSL_CERT_FILE=/etc/pki/tls/certs/ca-bundle.crt
+ENV NVIDIA_VISIBLE_DEVICES=void
+
+WORKDIR /
+USER 65532:65532
+ENTRYPOINT ["/usr/bin/gpu-operator"]

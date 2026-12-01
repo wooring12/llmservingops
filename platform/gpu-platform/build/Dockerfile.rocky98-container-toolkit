@@ -1,0 +1,33 @@
+FROM rockylinux/rockylinux:9.8
+
+ARG SOURCE_IMAGE=nvcr.io/nvidia/k8s/container-toolkit:v1.19.1
+ARG COMPONENT_VERSION=v1.19.1
+
+LABEL name="NVIDIA Container Toolkit - Rocky Linux 9.8 repackaged"
+LABEL vendor="NVIDIA / locally repackaged"
+LABEL summary="NVIDIA Container Toolkit installer repackaged on Rocky Linux 9.8 base"
+LABEL version="${COMPONENT_VERSION}-rocky9.8"
+LABEL source.image="${SOURCE_IMAGE}"
+LABEL org.opencontainers.image.base.name="rockylinux/rockylinux:9.8"
+
+RUN dnf -y update \
+    && dnf -y install ca-certificates openssl openssl-libs bash coreutils findutils grep sed procps-ng util-linux shadow-utils \
+    && dnf clean all \
+    && ln -sf /etc/pki/tls/certs/ca-bundle.crt /etc/ssl/certs/ca-certificates.crt
+
+COPY rootfs/work /work
+COPY rootfs/artifacts /artifacts
+COPY rootfs/busybox /busybox
+COPY rootfs/licenses /licenses
+
+RUN chmod 0755 /work/nvidia-ctk-installer /busybox/busybox
+
+ENV PATH=/work:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/busybox
+ENV SSL_CERT_FILE=/etc/pki/tls/certs/ca-bundle.crt
+ENV NVIDIA_DISABLE_REQUIRE=true
+ENV NVIDIA_VISIBLE_DEVICES=void
+ENV NVIDIA_DRIVER_CAPABILITIES=utility
+
+WORKDIR /work
+USER 0:0
+ENTRYPOINT ["/work/nvidia-ctk-installer"]
