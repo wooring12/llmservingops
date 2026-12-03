@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 595" width="1080" height="595">
+  <defs>
+    <style>
+      .hand-title { font-family: "Virgil", "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", "Apple SD Gothic Neo", cursive, sans-serif; font-size: 18px; fill: #1e1e1e; }
+      .hand-bullet { font-family: "Virgil", "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", "Apple SD Gothic Neo", cursive, sans-serif; font-size: 15.5px; fill: #1e1e1e; }
+      .hand-node { font-family: "Virgil", "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", "Apple SD Gothic Neo", cursive, sans-serif; font-size: 17.5px; fill: #1e1e1e; }
+      .hand-small { font-family: "Virgil", "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", "Apple SD Gothic Neo", cursive, sans-serif; font-size: 15px; fill: #1e1e1e; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1080" height="595" rx="12" fill="#ffffff"/>
+
+<path d="M 835.9 15.6 Q 769.1 40.6, 701.6 73.3" fill="none" stroke="#1e1e1e" stroke-width="2.0" stroke-linecap="round"/>
+<path d="M 835.7 16.2 Q 766.7 42.6, 701.0 73.1" fill="none" stroke="#1e1e1e" stroke-width="1.44" stroke-linecap="round" opacity="0.45"/>
+<path d="M 710.3 64.0 L 702.0 74.0 L 715.0 73.5" fill="none" stroke="#1e1e1e" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="772.5" y="57.0" text-anchor="middle" class="hand-small">Client / Git Push</text>
+<path d="M 377.2 126.4 Q 305.3 193.9, 193.1 290.2" fill="none" stroke="#1e1e1e" stroke-width="1.95" stroke-linecap="round"/>
+<path d="M 378.6 125.9 Q 307.6 192.3, 193.6 290.9" fill="none" stroke="#1e1e1e" stroke-width="1.40" stroke-linecap="round" opacity="0.45"/>
+<path d="M 198.2 278.7 L 192.7 290.5 L 205.1 286.8" fill="none" stroke="#1e1e1e" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 471.4 201.9 Q 433.0 243.0, 407.7 291.7" fill="none" stroke="#1e1e1e" stroke-width="1.95" stroke-linecap="round"/>
+<path d="M 470.6 202.4 Q 431.2 241.2, 408.0 290.8" fill="none" stroke="#1e1e1e" stroke-width="1.40" stroke-linecap="round" opacity="0.45"/>
+<path d="M 408.5 278.7 L 408.3 291.7 L 418.1 283.2" fill="none" stroke="#1e1e1e" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 607.4 201.9 Q 607.3 246.8, 627.7 292.5" fill="none" stroke="#1e1e1e" stroke-width="1.95" stroke-linecap="round"/>
+<path d="M 608.6 203.2 Q 609.0 246.0, 628.3 292.1" fill="none" stroke="#1e1e1e" stroke-width="1.40" stroke-linecap="round" opacity="0.45"/>
+<path d="M 618.7 283.4 L 628.4 292.0 L 628.4 279.0" fill="none" stroke="#1e1e1e" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 702.4 127.1 Q 763.5 190.2, 857.9 278.8" fill="none" stroke="#1e1e1e" stroke-width="1.95" stroke-linecap="round"/>
+<path d="M 701.4 125.1 Q 763.7 189.8, 857.4 279.0" fill="none" stroke="#1e1e1e" stroke-width="1.40" stroke-linecap="round" opacity="0.45"/>
+<path d="M 846.0 274.5 L 858.3 278.7 L 853.2 266.7" fill="none" stroke="#1e1e1e" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 201.5 372.8 Q 200.1 410.1, 210.7 450.6" fill="none" stroke="#1e1e1e" stroke-width="1.95" stroke-linecap="round"/>
+<path d="M 202.4 373.3 Q 197.7 412.2, 211.7 450.6" fill="none" stroke="#1e1e1e" stroke-width="1.40" stroke-linecap="round" opacity="0.45"/>
+<path d="M 202.4 440.3 L 210.9 450.1 L 212.5 437.2" fill="none" stroke="#1e1e1e" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 399.9 373.2 Q 326.2 395.9, 212.8 450.7" fill="none" stroke="#1e1e1e" stroke-width="1.95" stroke-linecap="round"/>
+<path d="M 398.4 373.3 Q 328.0 398.1, 212.0 449.7" fill="none" stroke="#1e1e1e" stroke-width="1.40" stroke-linecap="round" opacity="0.45"/>
+<path d="M 220.7 440.3 L 212.2 450.1 L 225.2 449.9" fill="none" stroke="#1e1e1e" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 427.4 374.6 Q 429.9 409.3, 411.6 449.4" fill="none" stroke="#1e1e1e" stroke-width="1.95" stroke-linecap="round"/>
+<path d="M 426.4 374.8 Q 428.1 410.1, 412.2 450.0" fill="none" stroke="#1e1e1e" stroke-width="1.40" stroke-linecap="round" opacity="0.45"/>
+<path d="M 412.1 436.6 L 412.3 449.6 L 421.9 440.8" fill="none" stroke="#1e1e1e" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 619.1 374.5 Q 457.7 377.4, 203.0 449.7" fill="none" stroke="#1e1e1e" stroke-width="1.95" stroke-linecap="round"/>
+<path d="M 618.4 373.6 Q 458.3 379.5, 201.5 450.2" fill="none" stroke="#1e1e1e" stroke-width="1.40" stroke-linecap="round" opacity="0.45"/>
+<path d="M 212.3 441.8 L 202.3 450.1 L 215.2 452.0" fill="none" stroke="#1e1e1e" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 836.8 372.9 Q 763.5 400.0, 646.6 459.5" fill="none" stroke="#1e1e1e" stroke-width="1.95" stroke-linecap="round"/>
+<path d="M 835.5 371.8 Q 762.6 401.3, 647.5 459.6" fill="none" stroke="#1e1e1e" stroke-width="1.40" stroke-linecap="round" opacity="0.45"/>
+<path d="M 655.1 449.3 L 646.9 459.4 L 659.8 458.8" fill="none" stroke="#1e1e1e" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 877.2 372.2 Q 873.6 410.9, 863.9 450.4" fill="none" stroke="#1e1e1e" stroke-width="1.95" stroke-linecap="round"/>
+<path d="M 875.5 373.2 Q 874.4 410.5, 862.7 450.7" fill="none" stroke="#1e1e1e" stroke-width="1.40" stroke-linecap="round" opacity="0.45"/>
+<path d="M 861.6 437.7 L 863.7 450.6 L 871.8 440.4" fill="none" stroke="#1e1e1e" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="540.0" y="54.0" text-anchor="middle" class="hand-title">LLM ServingOps Control &amp; Routing</text>
+<rect x="380.0" y="66.0" width="320.0" height="134.0" rx="20" fill="#ffffff" stroke="none"/>
+<path d="M 399.6 66.0 Q 540.0 67.0, 680.5 65.9 Q 699.7 65.3, 700.5 85.3 Q 700.0 133.0, 700.9 180.7 Q 700.3 199.8, 679.1 200.7 Q 540.0 201.2, 399.3 199.2 Q 379.9 199.9, 380.6 180.4 Q 380.9 133.0, 380.1 86.9 Q 380.7 66.9, 400.7 65.3" fill="none" stroke="#1e1e1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.96"/>
+<path d="M 399.5 67.1 Q 540.0 64.2, 679.1 67.2 Q 701.2 66.6, 700.7 86.3 Q 699.0 133.0, 701.1 179.4 Q 700.2 201.0, 679.7 198.4 Q 540.0 201.1, 400.0 199.6 Q 380.2 199.4, 379.3 180.1 Q 380.5 133.0, 379.5 86.2 Q 379.3 65.2, 399.5 65.6" fill="none" stroke="#1e1e1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.42"/>
+<text x="400.0" y="96.0" class="hand-bullet">* LiteLLM logical routing &amp; fallback</text>
+<text x="400.0" y="121.0" class="hand-bullet">* Central vLLM OpenAI Hub (:8100)</text>
+<text x="400.0" y="146.0" class="hand-bullet">* FastAPI Smoke API (/smoke-run-full)</text>
+<text x="400.0" y="171.0" class="hand-bullet">* Airgap GitOps &amp; security evidence</text>
+<rect x="123.7" y="294.5" width="157.0" height="76.0" rx="15" fill="#ffffff" stroke="none"/>
+<path d="M 137.9 294.7 Q 202.2 295.1, 265.1 293.6 Q 281.5 293.6, 280.8 308.7 Q 279.8 332.5, 279.9 356.5 Q 281.0 369.9, 266.2 371.0 Q 202.2 370.1, 138.5 370.3 Q 124.3 370.2, 123.5 355.3 Q 123.3 332.5, 124.7 310.3 Q 123.2 294.5, 139.5 295.4" fill="none" stroke="#1e1e1e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.96"/>
+<path d="M 138.7 295.3 Q 202.2 295.3, 267.2 294.4 Q 279.9 295.0, 280.6 309.7 Q 281.8 332.5, 279.4 355.3 Q 281.1 371.6, 266.2 370.5 Q 202.2 370.8, 137.2 370.3 Q 123.4 369.6, 124.0 356.0 Q 124.0 332.5, 123.7 310.8 Q 124.6 295.6, 138.8 294.9" fill="none" stroke="#1e1e1e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.42"/>
+<text x="202.2" y="326.5" text-anchor="middle" class="hand-node">LiteLLM</text>
+<text x="202.2" y="349.5" text-anchor="middle" class="hand-node">Proxy Router</text>
+<rect x="344.6" y="295.7" width="136.8" height="76.0" rx="15" fill="#ffffff" stroke="none"/>
+<path d="M 360.1 296.7 Q 413.0 294.8, 466.0 296.7 Q 481.7 295.7, 481.3 311.0 Q 481.6 333.7, 481.1 357.5 Q 482.2 372.5, 466.6 370.6 Q 413.0 371.8, 360.0 371.8 Q 344.9 371.9, 343.5 357.2 Q 345.7 333.7, 344.1 311.8 Q 345.0 296.2, 358.7 295.5" fill="none" stroke="#1e1e1e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.96"/>
+<path d="M 359.1 296.8 Q 413.0 296.7, 466.9 295.4 Q 480.2 295.7, 481.5 311.7 Q 482.7 333.7, 481.8 358.0 Q 481.2 372.0, 466.5 371.4 Q 413.0 372.9, 358.5 372.2 Q 343.7 370.6, 346.2 357.3 Q 345.0 333.7, 343.4 309.3 Q 343.4 296.4, 359.4 294.3" fill="none" stroke="#1e1e1e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.42"/>
+<text x="413.0" y="327.7" text-anchor="middle" class="hand-node">KServe</text>
+<text x="413.0" y="350.7" text-anchor="middle" class="hand-node">Controller</text>
+<rect x="545.4" y="296.0" width="146.9" height="76.0" rx="15" fill="#ffffff" stroke="none"/>
+<path d="M 560.6 296.8 Q 618.9 295.5, 677.1 296.8 Q 691.7 296.5, 691.5 311.1 Q 693.5 334.0, 693.1 357.8 Q 691.9 372.2, 677.3 371.2 Q 618.9 371.8, 561.5 371.9 Q 545.2 371.6, 545.3 357.3 Q 546.4 334.0, 545.3 310.5 Q 546.1 296.6, 559.9 296.4" fill="none" stroke="#1e1e1e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.96"/>
+<path d="M 561.1 297.1 Q 618.9 295.4, 677.5 297.5 Q 692.6 295.6, 692.4 312.5 Q 692.2 334.0, 692.5 356.3 Q 691.7 371.6, 678.5 371.4 Q 618.9 373.7, 559.3 371.4 Q 544.2 371.2, 545.3 357.1 Q 547.1 334.0, 545.4 309.7 Q 546.2 295.5, 561.4 296.6" fill="none" stroke="#1e1e1e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.42"/>
+<text x="618.9" y="328.0" text-anchor="middle" class="hand-node">Smoke Test</text>
+<text x="618.9" y="351.0" text-anchor="middle" class="hand-node">FastAPI Pod</text>
+<rect x="738.3" y="280.7" width="200.0" height="76.0" rx="15" fill="#ffffff" stroke="none"/>
+<path d="M 753.6 279.6 Q 838.3 279.9, 924.2 280.4 Q 938.1 280.4, 939.2 295.0 Q 938.1 318.7, 937.8 340.7 Q 938.8 356.4, 923.0 356.8 Q 838.3 356.5, 752.5 357.3 Q 738.6 356.4, 738.0 340.6 Q 738.7 318.7, 738.4 295.7 Q 738.3 280.9, 753.2 279.8" fill="none" stroke="#1e1e1e" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" opacity="0.96"/>
+<path d="M 752.3 281.1 Q 838.3 281.4, 923.9 280.1 Q 937.4 279.8, 936.9 294.2 Q 937.9 318.7, 936.9 341.2 Q 938.1 355.6, 923.4 357.3 Q 838.3 358.2, 753.5 355.1 Q 738.3 357.2, 739.8 341.8 Q 738.7 318.7, 739.6 294.5 Q 739.1 281.3, 752.3 281.9" fill="none" stroke="#1e1e1e" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" opacity="0.42"/>
+<rect x="747.3" y="287.7" width="200.0" height="76.0" rx="15" fill="#ffffff" stroke="none"/>
+<path d="M 763.0 286.9 Q 847.3 288.7, 932.1 286.8 Q 947.0 287.7, 946.3 303.4 Q 947.2 325.7, 947.1 347.9 Q 947.5 363.1, 932.0 363.5 Q 847.3 363.3, 762.5 364.5 Q 747.5 363.7, 747.3 348.7 Q 747.0 325.7, 747.0 301.7 Q 747.4 287.2, 762.0 287.1" fill="none" stroke="#1e1e1e" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" opacity="0.96"/>
+<path d="M 761.1 287.7 Q 847.3 286.1, 932.5 288.1 Q 947.3 288.8, 948.4 301.9 Q 947.9 325.7, 945.8 350.2 Q 946.5 362.7, 932.3 363.6 Q 847.3 363.3, 761.9 364.0 Q 746.5 364.5, 746.9 350.1 Q 748.2 325.7, 748.1 303.7 Q 746.5 288.2, 763.1 288.8" fill="none" stroke="#1e1e1e" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" opacity="0.42"/>
+<rect x="756.3" y="294.7" width="200.0" height="76.0" rx="15" fill="#ffffff" stroke="none"/>
+<path d="M 770.5 293.7 Q 856.3 294.0, 941.8 294.8 Q 957.1 295.6, 955.8 310.3 Q 955.2 332.7, 956.1 356.1 Q 956.5 369.9, 940.8 371.4 Q 856.3 370.3, 770.7 371.2 Q 757.2 370.3, 756.9 356.3 Q 757.1 332.7, 757.1 309.6 Q 755.6 295.3, 771.4 293.8" fill="none" stroke="#1e1e1e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.96"/>
+<path d="M 771.7 295.2 Q 856.3 294.1, 941.9 295.2 Q 955.7 295.8, 956.1 309.1 Q 954.8 332.7, 956.3 355.3 Q 955.9 371.8, 942.9 372.3 Q 856.3 369.6, 772.7 371.3 Q 757.0 369.4, 757.6 356.6 Q 755.8 332.7, 755.9 310.9 Q 755.7 294.4, 771.3 293.4" fill="none" stroke="#1e1e1e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.42"/>
+<text x="856.3" y="326.7" text-anchor="middle" class="hand-node">Jenkins &amp; Argo CD</text>
+<text x="856.3" y="349.7" text-anchor="middle" class="hand-node">GitOps</text>
+<rect x="118.9" y="452.1" width="136.8" height="76.0" rx="15" fill="#ffffff" stroke="none"/>
+<path d="M 134.9 452.5 Q 187.3 451.0, 241.6 452.8 Q 255.9 451.5, 256.1 467.6 Q 256.8 490.1, 256.3 512.1 Q 255.9 528.3, 240.9 529.0 Q 187.3 527.2, 134.6 527.8 Q 118.8 528.3, 118.1 513.2 Q 120.0 490.1, 119.0 467.1 Q 118.3 452.9, 134.9 453.1" fill="none" stroke="#1e1e1e" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" opacity="0.96"/>
+<path d="M 132.9 452.3 Q 187.3 451.5, 241.3 451.3 Q 256.7 451.9, 256.4 466.7 Q 254.9 490.1, 255.3 513.1 Q 256.7 526.9, 239.9 528.6 Q 187.3 528.1, 134.0 527.4 Q 119.5 528.0, 119.5 513.0 Q 119.3 490.1, 120.2 466.1 Q 120.2 452.2, 135.1 451.1" fill="none" stroke="#1e1e1e" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" opacity="0.42"/>
+<rect x="127.9" y="459.1" width="136.8" height="76.0" rx="15" fill="#ffffff" stroke="none"/>
+<path d="M 142.7 460.0 Q 196.3 459.0, 250.4 458.6 Q 264.6 458.7, 264.4 475.1 Q 264.4 497.1, 264.7 521.2 Q 264.2 535.4, 250.7 535.5 Q 196.3 535.2, 143.2 535.3 Q 127.2 535.5, 127.7 520.0 Q 127.7 497.1, 127.8 474.0 Q 128.4 458.4, 142.0 458.5" fill="none" stroke="#1e1e1e" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" opacity="0.96"/>
+<path d="M 143.7 458.3 Q 196.3 459.0, 250.7 458.7 Q 264.7 459.6, 264.8 472.6 Q 265.7 497.1, 263.8 520.3 Q 263.5 535.2, 251.1 535.9 Q 196.3 535.9, 143.6 534.2 Q 128.5 534.7, 127.0 520.1 Q 129.1 497.1, 127.5 472.8 Q 127.7 459.8, 142.6 459.1" fill="none" stroke="#1e1e1e" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" opacity="0.42"/>
+<rect x="136.9" y="466.1" width="136.8" height="76.0" rx="15" fill="#ffffff" stroke="none"/>
+<path d="M 152.9 466.9 Q 205.3 465.5, 258.5 465.9 Q 273.8 466.9, 273.0 480.3 Q 273.4 504.1, 273.7 527.0 Q 273.4 542.3, 258.8 541.4 Q 205.3 542.2, 152.1 541.7 Q 137.6 541.3, 136.5 528.2 Q 138.0 504.1, 137.1 481.8 Q 137.7 466.6, 152.6 466.4" fill="none" stroke="#1e1e1e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.96"/>
+<path d="M 153.0 467.6 Q 205.3 466.2, 258.1 466.5 Q 273.5 466.9, 275.3 480.6 Q 275.3 504.1, 275.2 528.5 Q 273.5 542.0, 259.0 543.7 Q 205.3 543.6, 151.4 542.2 Q 135.8 543.3, 136.5 527.6 Q 138.2 504.1, 137.7 481.3 Q 138.0 466.6, 151.8 466.7" fill="none" stroke="#1e1e1e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.42"/>
+<text x="205.3" y="498.1" text-anchor="middle" class="hand-node">Rocky vLLM</text>
+<text x="205.3" y="521.1" text-anchor="middle" class="hand-node">Predictors</text>
+<rect x="319.7" y="451.6" width="157.0" height="76.0" rx="15" fill="#ffffff" stroke="none"/>
+<path d="M 335.3 451.5 Q 398.2 451.3, 462.8 451.7 Q 476.2 451.0, 476.3 467.0 Q 475.9 489.6, 477.2 512.0 Q 476.3 528.3, 461.6 528.5 Q 398.2 526.5, 334.8 527.1 Q 319.4 527.0, 320.0 513.6 Q 319.6 489.6, 319.3 466.7 Q 320.1 452.0, 334.8 451.6" fill="none" stroke="#1e1e1e" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" opacity="0.96"/>
+<path d="M 335.9 453.1 Q 398.2 451.3, 462.5 452.7 Q 476.0 451.8, 477.6 465.6 Q 477.3 489.6, 477.6 513.1 Q 477.0 526.7, 460.5 528.1 Q 398.2 526.7, 334.6 528.6 Q 320.3 528.0, 319.7 512.7 Q 318.9 489.6, 318.8 468.2 Q 318.7 450.4, 334.9 450.9" fill="none" stroke="#1e1e1e" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" opacity="0.42"/>
+<rect x="328.7" y="458.6" width="157.0" height="76.0" rx="15" fill="#ffffff" stroke="none"/>
+<path d="M 343.8 459.6 Q 407.2 458.0, 469.6 459.5 Q 485.9 458.6, 485.8 474.6 Q 486.3 496.6, 486.1 519.6 Q 485.7 535.2, 470.5 535.0 Q 407.2 535.5, 343.1 533.7 Q 327.9 535.1, 329.3 519.5 Q 328.4 496.6, 327.9 473.3 Q 329.1 459.2, 343.0 459.0" fill="none" stroke="#1e1e1e" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" opacity="0.96"/>
+<path d="M 342.8 460.1 Q 407.2 457.0, 470.5 458.8 Q 486.1 458.8, 484.4 474.2 Q 485.0 496.6, 486.6 520.4 Q 486.2 534.3, 472.3 533.6 Q 407.2 533.3, 343.7 535.1 Q 328.6 534.0, 327.2 520.3 Q 329.7 496.6, 328.7 473.9 Q 328.9 459.6, 344.5 460.1" fill="none" stroke="#1e1e1e" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" opacity="0.42"/>
+<rect x="337.7" y="465.6" width="157.0" height="76.0" rx="15" fill="#ffffff" stroke="none"/>
+<path d="M 351.8 465.3 Q 416.2 464.8, 480.2 464.5 Q 494.2 465.1, 495.0 481.2 Q 494.2 503.6, 494.1 525.9 Q 494.7 541.3, 479.0 541.9 Q 416.2 542.4, 351.9 540.7 Q 338.1 541.6, 337.6 526.8 Q 338.7 503.6, 338.2 480.9 Q 338.0 465.1, 353.2 466.6" fill="none" stroke="#1e1e1e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.96"/>
+<path d="M 354.1 464.9 Q 416.2 466.5, 480.1 464.6 Q 495.5 466.5, 495.5 479.4 Q 493.9 503.6, 494.9 525.3 Q 495.8 540.9, 479.8 542.3 Q 416.2 540.7, 351.6 540.4 Q 338.5 540.5, 339.2 526.6 Q 336.9 503.6, 339.0 479.1 Q 338.5 464.7, 351.6 465.0" fill="none" stroke="#1e1e1e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.42"/>
+<text x="416.2" y="497.6" text-anchor="middle" class="hand-node">Rocky 9.8</text>
+<text x="416.2" y="520.6" text-anchor="middle" class="hand-node">GPU Operator</text>
+<rect x="558.7" y="463.4" width="157.0" height="76.0" rx="15" fill="#ffffff" stroke="none"/>
+<path d="M 573.6 463.0 Q 637.2 462.7, 700.1 463.0 Q 716.2 462.8, 716.0 479.3 Q 716.7 501.4, 716.0 524.3 Q 716.2 539.9, 700.6 538.6 Q 637.2 539.4, 572.8 538.8 Q 558.1 539.3, 559.1 524.3 Q 558.9 501.4, 557.9 478.7 Q 558.3 464.2, 574.3 462.9" fill="none" stroke="#1e1e1e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.96"/>
+<path d="M 575.1 462.1 Q 637.2 465.1, 700.0 464.0 Q 714.6 464.4, 714.8 476.9 Q 716.3 501.4, 716.9 526.0 Q 715.9 539.7, 701.0 538.5 Q 637.2 540.6, 574.9 539.0 Q 558.5 539.3, 558.9 524.3 Q 559.2 501.4, 558.3 477.5 Q 558.7 463.9, 573.9 464.0" fill="none" stroke="#1e1e1e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.42"/>
+<text x="637.2" y="495.4" text-anchor="middle" class="hand-node">Harbor</text>
+<text x="637.2" y="518.4" text-anchor="middle" class="hand-node">OCI Registry</text>
+<rect x="761.6" y="452.6" width="163.4" height="76.0" rx="15" fill="#ffffff" stroke="none"/>
+<path d="M 777.6 453.0 Q 843.4 452.1, 909.7 452.8 Q 925.2 452.8, 924.4 467.1 Q 924.7 490.6, 924.3 512.7 Q 925.7 529.3, 911.0 527.9 Q 843.4 527.8, 777.5 529.4 Q 762.5 529.1, 761.8 513.2 Q 761.0 490.6, 762.3 467.3 Q 761.3 452.7, 777.3 452.9" fill="none" stroke="#1e1e1e" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" opacity="0.96"/>
+<path d="M 776.3 453.8 Q 843.4 451.1, 909.6 451.2 Q 924.9 453.2, 924.5 467.3 Q 924.0 490.6, 926.2 514.9 Q 924.6 528.1, 911.5 529.9 Q 843.4 529.0, 777.3 528.4 Q 761.0 529.4, 760.5 514.2 Q 762.9 490.6, 761.0 467.5 Q 762.6 452.7, 778.2 452.6" fill="none" stroke="#1e1e1e" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" opacity="0.42"/>
+<rect x="770.6" y="459.6" width="163.4" height="76.0" rx="15" fill="#ffffff" stroke="none"/>
+<path d="M 785.8 459.3 Q 852.4 460.0, 918.7 459.0 Q 934.6 459.7, 935.0 474.6 Q 933.4 497.6, 934.8 521.0 Q 934.4 536.2, 918.2 534.7 Q 852.4 536.2, 786.1 536.1 Q 771.5 535.0, 769.6 520.2 Q 771.1 497.6, 770.0 474.8 Q 770.5 460.2, 784.8 458.7" fill="none" stroke="#1e1e1e" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" opacity="0.96"/>
+<path d="M 784.5 460.3 Q 852.4 460.4, 919.5 460.8 Q 933.3 460.1, 934.6 475.9 Q 933.5 497.6, 934.2 520.2 Q 935.1 535.6, 919.1 534.1 Q 852.4 536.2, 786.0 537.0 Q 771.7 534.5, 770.2 521.1 Q 770.8 497.6, 771.7 474.4 Q 770.7 458.8, 784.4 460.8" fill="none" stroke="#1e1e1e" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" opacity="0.42"/>
+<rect x="779.6" y="466.6" width="163.4" height="76.0" rx="15" fill="#ffffff" stroke="none"/>
+<path d="M 795.0 467.3 Q 861.4 467.0, 927.4 467.2 Q 943.0 466.1, 943.1 482.3 Q 942.5 504.6, 943.0 527.4 Q 942.2 542.2, 927.2 542.4 Q 861.4 542.2, 793.9 543.1 Q 779.4 542.8, 780.7 526.9 Q 778.5 504.6, 779.3 481.8 Q 778.8 467.0, 794.6 467.3" fill="none" stroke="#1e1e1e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.96"/>
+<path d="M 793.4 465.0 Q 861.4 466.6, 929.5 465.3 Q 943.0 466.0, 942.4 482.2 Q 944.3 504.6, 943.8 528.7 Q 942.0 543.1, 927.3 542.8 Q 861.4 543.2, 796.1 543.6 Q 778.8 543.1, 778.5 526.9 Q 779.6 504.6, 780.0 481.7 Q 780.1 466.7, 795.6 466.6" fill="none" stroke="#1e1e1e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.42"/>
+<text x="861.4" y="498.6" text-anchor="middle" class="hand-node">Trivy · SBOM</text>
+<text x="861.4" y="521.6" text-anchor="middle" class="hand-node">ModelScan</text>
+</svg>
